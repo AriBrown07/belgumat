@@ -1,6 +1,3 @@
-@import './variables.scss';
-@import './mixins.scss';
-
 .header {
   background-color: #ffffff;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -18,12 +15,10 @@
 
   &__logo {
     display: flex;
-    margin-left: 1rem;
 
     &-icon {
       width: auto;
-      height: 4em;
-
+      height: 4em; // Default desktop size
     }
   }
 
@@ -33,7 +28,7 @@
     gap: 1rem;
 
     &--mobile {
-      display: none;
+      display: none; // Hidden by default, shown in mobile
     }
   }
 
@@ -47,7 +42,7 @@
       padding: 0.8rem 1.4rem;
       padding-right: 3.5rem;
       font-size: 0.875rem;
-      width: 16rem;
+      width: 16rem; // Desktop width
       transition: border-color 0.25s ease;
 
       &:focus {
@@ -89,14 +84,8 @@
         opacity: 0.8;
       }
 
-      &.phone {
-        background-color: #F4FFE5;
-      }
-
-      &.instagram {
-        background: #F4FFE5;
-      }
-
+      &.phone,
+      &.instagram,
       &.tiktok {
         background-color: #F4FFE5;
       }
@@ -167,9 +156,8 @@
   &__nav {
     background-color: #525C3A;
 
-
     &--desktop {
-      display: block;
+      display: block; // Always visible on desktop
     }
 
     .container {
@@ -189,7 +177,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4rem;
         padding: 1rem 0;
         color: #f4fcea;
         font-weight: 500;
@@ -203,7 +190,6 @@
     }
   }
 
-
   &__mobile-overlay {
     position: fixed;
     top: 0;
@@ -212,7 +198,7 @@
     bottom: 0;
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 1000;
-    display: none;
+    display: none; // Hidden by default, shown by JS
   }
 
   &__mobile-menu {
@@ -259,6 +245,7 @@
       padding: 0.75rem 1rem;
       padding-right: 2.5rem;
       font-size: 0.875rem;
+      box-sizing: border-box;
 
       &:focus {
         outline: none;
@@ -267,7 +254,6 @@
 
       &::placeholder {
         color: #6b7280;
-        ;
       }
     }
 
@@ -304,71 +290,10 @@
     }
   }
 
-  // Mobile responsive styles
-  @include mobile {
-    &__actions {
-      &--desktop {
-        display: none;
-      }
-
-      &--mobile {
-        display: flex;
-      }
-    }
-
-    &__nav {
-      &--desktop {
-        display: none;
-      }
-    }
-
-    &__mobile-overlay {
-      display: block;
-    }
-
-    &__logo {
-      margin-right: 1rem;
-    }
-
-    &__social {
-      gap: 0.5rem;
-
-      button {
-        width: 2.4rem;
-        height: 2.4rem;
-
-        svg {
-          width: 1rem;
-          height: 1rem;
-        }
-      }
-    }
-
-    &__language {
-      padding: 0.6rem 0.5rem;
-
-      svg {
-        width: 0.875rem;
-        height: 0.875rem;
-      }
-
-      button {
-        font-size: 0.75rem;
-      }
-    }
-  }
-
-  @include tablet {
-    &__search input {
-      width: 12rem;
-    }
-  }
-
-  /* Стили для выпадающего меню */
+  /* Dropdown menu styles */
   .nav-item-with-dropdown {
     position: relative;
     display: inline-block;
-
 
     .nav-link {
       background: none;
@@ -378,7 +303,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4rem;
+      gap: 4rem; // This gap might be too large for an inline-block element
       padding: 1rem 0;
       color: #f4fcea;
       font-weight: 500;
@@ -419,90 +344,178 @@
         }
       }
     }
+  }
 
-    /* Стили для выпадающего меню */
-    .nav-item-with-dropdown {
-      position: relative;
-      display: inline-block;
-
-      .nav-link {
-        background: none;
-        border: none;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 10px 15px;
-
-        &:hover {
-          color: #1976d2;
-        }
+  // Mobile responsive styles for the header
+  @include mobile {
+    &__actions {
+      &--desktop {
+        display: none;
       }
 
-      .dropdown-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: white;
-        min-width: 250px;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        border-radius: 4px;
-        z-index: 1000;
-        max-height: 400px;
-        overflow-y: auto;
+      &--mobile {
+        display: flex;
+        gap: 0.5rem;
+      }
+    }
 
-        .dropdown-item {
-          display: block;
-          padding: 10px 15px;
-          color: #333;
-          text-decoration: none;
-          border-bottom: 1px solid #eee;
+    &__nav {
+      &--desktop {
+        display: none;
+      }
+    }
 
-          &:hover {
-            background: #f5f5f5;
-            color: #1976d2;
-          }
+    // Only display overlay when mobile menu is open (handled by JS)
+    &__mobile-overlay {
+      display: block;
+    }
 
-          &:last-child {
-            border-bottom: none;
-          }
+    &__logo {
+      margin-right: 0.5rem;
+      margin-left: 0;
+
+      &-icon {
+        height: 2.2em; // Reduced logo size for mobile
+      }
+    }
+
+    &__social {
+      gap: 0.3rem; // Slightly reduced gap for social icons
+
+      button {
+        width: 2rem; // Reduced social button size
+        height: 2rem;
+
+        svg {
+          width: 0.8rem; // Reduced social icon size
+          height: 0.8rem;
         }
       }
     }
 
+    &__language {
+      padding: 0.4rem 0.6rem; // Reduced padding
+      gap: 0.1rem; // Reduced gap
 
-    /* Адаптация для мобильных устройств */
-    @media (max-width: 768px) {
-      .nav-item-with-dropdown {
-        .dropdown-menu {
-          min-width: 200px;
-        }
+      svg {
+        width: 0.75rem; // Reduced language icon size
+        height: 0.75rem;
       }
+
+      button {
+        font-size: 0.65rem; // Reduced font size
+      }
+    }
+
+    &__search {
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.5rem 0.8rem; // Adjusted padding
+        padding-right: 2rem; // Adjusted padding for icon
+        font-size: 0.75rem; // Reduced font size
+      }
+
+      .search-icon {
+        width: 0.9rem; // Reduced search icon size
+        height: 0.9rem;
+        right: 0.5rem; // Adjusted position
+      }
+    }
+
+    &__mobile-menu-btn {
+      width: 2.2rem; // Reduced mobile menu button size
+      height: 2.2rem;
+
+      svg {
+        width: 1rem; // Reduced mobile menu button icon size
+        height: 1rem;
+      }
+    }
+
+    &__mobile-menu {
+      width: 100%;
+      max-width: none;
+      left: 0;
+      right: auto;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    &__mobile-nav {
+      a {
+        margin-left: 0;
+        text-align: left;
+      }
+    }
+
+    .container {
+      padding-left: 0.5rem; // Slightly reduced container padding
+      padding-right: 0.5rem;
+    }
+
+    // Mobile dropdown menu
+    .nav-item-with-dropdown {
+      .dropdown-menu {
+        min-width: 100%;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  @include tablet {
+    &__search input {
+      width: 12rem;
     }
   }
 }
 
 .mobile-nav-item {
-  margin-left: 1.6rem;
+  margin-left: 0;
   padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  // This class also acts as a container for the mobile dropdown logic
+  .mobile-nav-link {
+    background: none;
+    border: none;
+    color: #f4fcea;
+    font-weight: 500;
+    font-size: 1.125rem;
+    text-decoration: none;
+    display: flex; // Changed to flex for icon alignment
+    justify-content: space-between; // Space out text and icon
+    align-items: center; // Vertically align
+    width: 100%; // Ensure it takes full width for click area
+    padding: 0; // Remove padding from link as parent .mobile-nav-item has it
 
-}
-
-.mobile-nav-link {
-  background: none; 
-  border: none;
-  color: #f4fcea;
-  font-weight: 500;
-  font-size: 1.125rem;
-  text-decoration: none;
-
-  &:hover {
-    color: $green-200;
+    &:hover {
+      color: $green-200;
+    }
   }
 
-  &:last-child {
-    border-bottom: none;
+  .mobile-dropdown-menu {
+    padding-left: 1rem; // Indent dropdown items
+    margin-top: 0.5rem; // Space from the parent link
+    border-top: 1px solid rgba(255, 255, 255, 0.2); // Add a border for separation
+
+    .mobile-dropdown-item {
+      display: block;
+      color: #f4fcea;
+      font-size: 1rem; // Slightly smaller font for sub-items
+      padding: 0.75rem 0;
+      text-decoration: none;
+      transition: $transition-colors;
+
+      &:hover {
+        color: $green-200;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
   }
 }
 
