@@ -1,0 +1,71 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.advantages {
+  @include section-padding;
+  background-color: $gray-50;
+
+  .container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__title {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: $gray-800;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    color: $gray-600;
+    max-width: 32rem;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__card {
+    @include card;
+    text-align: center;
+
+    .icon {
+      @include flex-center;
+      margin-bottom: 1rem;
+
+      svg {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    .title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: $gray-800;
+      margin-bottom: 0.75rem;
+    }
+
+    .description {
+      color: $gray-600;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  }
+}

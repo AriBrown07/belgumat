@@ -1,0 +1,75 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.universality {
+  @include section-padding;
+  background-color: $white;
+
+  .container {
+    @include container;
+  }
+
+  &__content {
+    max-width: 64rem;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: $gray-800;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  &__info {
+    background-color: $green-50;
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+    margin-bottom: 2rem;
+
+    p {
+      color: $gray-700;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__features {
+    display: grid;
+    gap: 2rem;
+
+    @include desktop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__feature {
+    border-radius: $border-radius-lg;
+    padding: 1.5rem;
+
+    &--crops {
+      background: linear-gradient(135deg, $green-100, $green-200);
+    }
+
+    &--conditions {
+      background: linear-gradient(135deg, $blue-100, $blue-200);
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $gray-800;
+      margin-bottom: 1rem;
+    }
+
+    .description {
+      color: $gray-700;
+      line-height: 1.5;
+    }
+  }
+}

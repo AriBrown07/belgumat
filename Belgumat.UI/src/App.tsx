@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { Container } from "@mui/material";
+import { Header } from './components/Home/Header';
+import { Hero } from './components/Home/Hero';
+import Uniqueness from './components/Home/Uniqueness';
+import Universality from './components/Home/Universality';
+import Benefits from './components/Home/Benefits';
+import { Advantages } from './components/Home/Advantages';
+import EconomicEffect from './components/Home/EconomicEffect';
+import Footer from './components/Home/Footer';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App: React.FC = () => {
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Container maxWidth={false} disableGutters>
+
+        <Header />
+        <Hero />
+        <Uniqueness />
+        <Universality />
+        <Benefits />
+        <Advantages />
+        <EconomicEffect />
+        <Footer />
+
+
+      </Container>
     </>
-  )
+  );
 }
 
-export default App
+export { App };

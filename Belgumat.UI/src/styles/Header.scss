@@ -1,0 +1,363 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.header {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  &__top {
+    background-color: #D6DDA8;
+
+    .container {
+      @include container;
+      @include flex-between;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    margin-left: 1rem;
+
+    &-icon {
+      width: auto;
+      height: 3.4rem;
+
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    &--mobile {
+      display: none;
+    }
+  }
+
+  &__search {
+    position: relative;
+
+    input {
+      background-color: #F4FFE5;
+      border: 1px solid #d1d5db;
+      border-radius: 9999px;
+      padding: 0.5rem 1rem;
+      padding-right: 2.5rem;
+      font-size: 0.875rem;
+      width: 16rem;
+      transition: border-color 0.25s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #525C3A;
+      }
+
+      &::placeholder {
+        color: #657386;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1rem;
+      height: 1rem;
+      color: #4f5968;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    button {
+      width: 2rem;
+      height: 2rem;
+      border-radius: $border-radius-full;
+      border: 1px solid #d1d5db;
+      @include flex-center;
+      cursor: pointer;
+      transition: $transition-opacity;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &.phone {
+        background-color: #F4FFE5;
+      }
+
+      &.instagram {
+        background: #F4FFE5;
+      }
+
+      &.tiktok {
+        background-color: #F4FFE5;
+
+        &:hover {
+          background-color: #F4FFE5;
+        }
+      }
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+        color: #000000;
+      }
+    }
+  }
+
+  &__language {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #F4FFE5;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid #d1d5db;
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+      color: $gray-600;
+    }
+
+    button {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #000000;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: $transition-colors;
+
+      &:hover {
+        color: $primary-green-dark;
+      }
+    }
+  }
+
+  &__mobile-menu-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $border-radius;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.1);
+    @include flex-center;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: $gray-700;
+    }
+  }
+
+  &__nav {
+    background-color: #525C3A;
+    
+
+    &--desktop {
+      display: block;
+    }
+
+    .container {
+      @include container;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 0;
+
+      a {
+        color: $white;
+        font-weight: 500;
+        text-decoration: none;
+        transition: $transition-colors;
+
+        &:hover {
+          color: $green-200;
+        }
+      }
+    }
+  }
+
+  
+  &__mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+  }
+
+  &__mobile-menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    max-width: 90vw;
+    height: 100vh;
+    background-color: #546037;
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  &__mobile-close {
+    position: absolute;
+    top: 1.3rem;
+    right: 1.3rem;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    @include flex-center;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: $white;
+    }
+  }
+
+  &__mobile-search {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+
+    input {
+      width: 100%;
+      background-color: #F4FFE5;
+      border: 1px solid $gray-300;
+      border-radius: $border-radius-full;
+      padding: 0.75rem 1rem;
+      padding-right: 2.5rem;
+      font-size: 0.875rem;
+
+      &:focus {
+        outline: none;
+        border-color: #2cb31a;
+      }
+
+      &::placeholder {
+        color: #6b7280;;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1rem;
+      height: 1rem;
+      color: $gray-400;
+    }
+  }
+
+  &__mobile-nav {
+    a {
+      display: block;
+      color: $white;
+      font-weight: 500;
+      font-size: 1.125rem;
+      text-decoration: none;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: $transition-colors;
+
+      &:hover {
+        color: $green-200;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  // Mobile responsive styles
+  @include mobile {
+    &__actions {
+      &--desktop {
+        display: none;
+      }
+
+      &--mobile {
+        display: flex;
+      }
+    }
+
+    &__nav {
+      &--desktop {
+        display: none;
+      }
+    }
+
+    &__mobile-overlay {
+      display: block;
+    }
+
+    &__logo {
+      margin-right: 1rem;
+
+      &-text {
+        .company-type,
+        .company-name {
+          font-size: 0.75rem;
+        }
+      }
+    }
+
+    &__social {
+      gap: 0.5rem;
+
+      button {
+        width: 1.75rem;
+        height: 1.75rem;
+
+        svg {
+          width: 0.875rem;
+          height: 0.875rem;
+        }
+      }
+    }
+
+    &__language {
+      padding: 0.25rem 0.5rem;
+
+      svg {
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+
+      button {
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  @include tablet {
+    &__search input {
+      width: 12rem;
+    }
+  }
+}

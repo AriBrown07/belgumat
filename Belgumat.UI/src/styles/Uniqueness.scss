@@ -1,0 +1,61 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+.uniqueness {
+  background: linear-gradient(to right, $green-50, $green-100);
+  @include section-padding;
+
+  .container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__title {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: $gray-800;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    color: $gray-600;
+    max-width: 48rem;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  &__grid {
+    @include responsive-grid(1, 2, 3);
+  }
+
+  &__card {
+    @include card;
+    text-align: center;
+
+    .icon {
+      @include flex-center;
+      margin-bottom: 1rem;
+
+      svg {
+        width: 2rem;
+        height: 2rem;
+        color: $primary-green-dark;
+      }
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $gray-800;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: $gray-600;
+    }
+  }
+}
