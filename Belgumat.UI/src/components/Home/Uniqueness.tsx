@@ -1,53 +1,53 @@
 import React from 'react';
-import { Sprout, TrendingUp, Award } from 'lucide-react';
+import { Leaf, Sprout, Lightbulb } from 'lucide-react';
 
-export default function Uniqueness() {
-  const features = [
-    {
-      icon: <Sprout />,
-      title: "Стимулирует рост",
-      subtitle: "растений"
-    },
-    {
-      icon: <TrendingUp />,
-      title: "Повышает",
-      subtitle: "урожайность"
-    },
-    {
-      icon: <Award />,
-      title: "Улучшает",
-      subtitle: "качество"
-    }
-  ];
 
+const Uniqueness: React.FC = () => {
   return (
-    <section className="uniqueness">
-      <div className="container">
-        <div className="uniqueness__header">
-          <h2 className="uniqueness__title">
-            🌱 Уникальность
-          </h2>
-          <p className="uniqueness__description">
-            Эффективное многофункциональное удобрение с высоким 
-            содержанием гуминовых веществ для здоровья 
-            растений и повышения урожайности.
-          </p>
-        </div>
-
-        <div className="uniqueness__grid">
-          {features.map((feature, index) => (
-            <div key={index} className="uniqueness__card">
-              <div className="icon">
-                {feature.icon}
-              </div>
-              <h3 className="title">
-                {feature.title}
-              </h3>
-              <p className="subtitle">{feature.subtitle}</p>
-            </div>
-          ))}
+    <>
+      <div className="uniqueness-header">
+        <div className="uniqueness-header-content">
+          <Lightbulb className="uniqueness-header-icon" />
+          <h2 className="uniqueness-header-title">Уникальность</h2>
         </div>
       </div>
-    </section>
+
+      <section className="section uniqueness-section">
+        <div className="section-container">
+          <div className="uniqueness-grid">
+            <div className="uniqueness-visual">
+              <div className="uniqueness-circle">
+                <Sprout className="icon-lg" />
+                <div className="uniqueness-badge">
+                  <Leaf className="icon-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div className="uniqueness-content">
+              <div className="uniqueness-card">
+                <p>
+                  Экологически чистое удобрение с высоким содержанием гуминовых веществ (не менее 80 г/л).
+                </p>
+              </div>
+
+              <div className="uniqueness-card">
+                <p>
+                  Активный препарат содержащий не только гуминовые, но и в высокой концентрации низкомолекулярные фульвокислоты, улучшающие усвояемость питательных веществ.
+                </p>
+              </div>
+
+              <div className="uniqueness-card">
+                <p>
+                  В данном препарате содержатся гуминовые кислоты 17-20%, фульвовые кислоты 15-18%, калий - 13-15%, а также другие микро- и макроэлементы.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
-}
+};
+
+export { Uniqueness };
