@@ -5,7 +5,7 @@
   position: relative;
   background-size: cover;
   background-position: center;
-  min-height: 40rem;
+  min-height: 51rem;
   @include flex-center;
   background-image: url(../assets/Home/background1.png);
 
@@ -27,7 +27,7 @@
 
   &__content {
     max-width: 50rem;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.65); // Adjusted transparency
     backdrop-filter: blur(4px);
     border-radius: $border-radius-lg;
     padding: 4.4rem;

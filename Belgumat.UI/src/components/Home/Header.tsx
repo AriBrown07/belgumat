@@ -1,14 +1,41 @@
 import React, { useState } from 'react';
-import { Search, Phone, Instagram, Music, Globe, Menu, X } from 'lucide-react';
+import { Search, Phone, Instagram, Music, Globe, Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
 import logo from "../../assets/Home/logo.png";
-
+import { Link } from 'react-router-dom'; // Импортируем Link для навигации
 
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isApplicationOpen, setIsApplicationOpen] = useState(false);
+  const [isMobileApplicationOpen, setIsMobileApplicationOpen] = useState(false);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+
+  const toggleApplicationMenu = () => {
+    setIsApplicationOpen(!isApplicationOpen);
+  };
+
+  const toggleMobileApplicationMenu = () => {
+    setIsMobileApplicationOpen(!isMobileApplicationOpen);
+  };
+
+  const applicationItems = [
+    { name: "Зерновые злаковые культуры", path: "/cereals" },
+    { name: "Картофель", path: "/potatoes" },
+    { name: "Горох, фасоль, чечевица", path: "/legumes" },
+    { name: "Свекла столовая", path: "/beet" },
+    { name: "Морковь, редис", path: "/root-crops" },
+    { name: "Томаты, огурцы", path: "/vegetables" },
+    { name: "Капуста", path: "/cabbage" },
+    { name: "Баклажаны, кабачки, патиссоны", path: "/eggplants" },
+    { name: "Лук, чеснок", path: "/onion-garlic" },
+    { name: "Яблоня, груша, вишня, слива", path: "/fruit-trees" },
+    { name: "Виноград", path: "/grape" },
+    { name: "Арбуз, дыня, тыква", path: "/melons" },
+    { name: "Клубника, земляника", path: "/strawberries" },
+    { name: "Малина, смородина, жимолость, крыжовник", path: "/berries" }
+  ];
 
   return (
     <header className="header">
@@ -73,7 +100,7 @@ const Header: React.FC = () => {
             </div>
 
             {/* Mobile menu button */}
-            <button 
+            <button
               className="header__mobile-menu-btn"
               onClick={toggleMobileMenu}
             >
@@ -87,12 +114,45 @@ const Header: React.FC = () => {
       <div className="header__nav header__nav--desktop">
         <div className="container">
           <nav>
-            <a href="#">Главная</a>
-            <a href="#">Применение</a>
-            <a href="#">Сертификаты</a>
-            <a href="#">Новости</a>
-            <a href="#">Контакты</a>
-            <a href="#">О нас</a>
+            <Link to="/">Главная</Link>
+
+            {/* Кнопка "Применение" с выпадающим меню */}
+            <div
+              className="nav-item-with-dropdown"
+              onMouseEnter={() => setIsApplicationOpen(true)}
+              onMouseLeave={() => setIsApplicationOpen(false)}
+            >
+              <button
+                className="nav-link"
+                onClick={toggleApplicationMenu}
+              >
+                Применение
+
+              </button>
+
+              {isApplicationOpen && (
+                <div
+                  className="dropdown-menu"
+                  onMouseLeave={() => setIsApplicationOpen(false)}
+                >
+                  {applicationItems.map((item, index) => (
+                    <Link
+                      key={index}
+                      to={item.path}
+                      className="dropdown-item"
+                      onClick={() => setIsApplicationOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link to="/certificates">Сертификаты</Link>
+            <Link to="/news">Новости</Link>
+            <Link to="/contacts">Контакты</Link>
+            <Link to="/about">О нас</Link>
           </nav>
         </div>
       </div>
@@ -102,7 +162,7 @@ const Header: React.FC = () => {
         <div className="header__mobile-overlay" onClick={toggleMobileMenu}>
           <div className="header__mobile-menu" onClick={(e) => e.stopPropagation()}>
             {/* Close button */}
-            <button 
+            <button
               className="header__mobile-close"
               onClick={toggleMobileMenu}
             >
@@ -120,12 +180,42 @@ const Header: React.FC = () => {
 
             {/* Mobile navigation */}
             <nav className="header__mobile-nav">
-              <a href="#" onClick={toggleMobileMenu}>Главная</a>
-              <a href="#" onClick={toggleMobileMenu}>Применение</a>
-              <a href="#" onClick={toggleMobileMenu}>Сертификаты</a>
-              <a href="#" onClick={toggleMobileMenu}>Новости</a>
-              <a href="#" onClick={toggleMobileMenu}>Контакты</a>
-              <a href="#" onClick={toggleMobileMenu}>О нас</a>
+              <Link to="/" onClick={toggleMobileMenu}>Главная</Link>
+
+              {/* Мобильное меню "Применение" */}
+              <div className="mobile-nav-item">
+                <Link to="/">
+                  <button
+                    className="mobile-nav-link"
+                    onClick={toggleMobileApplicationMenu}
+                  >
+                    Применение
+                     
+                    
+                    {isMobileApplicationOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  </button>
+                </Link>
+
+                {isMobileApplicationOpen && (
+                  <div className="mobile-dropdown-menu">
+                    {applicationItems.map((item, index) => (
+                      <Link
+                        key={index}
+                        to={item.path}
+                        className="mobile-dropdown-item"
+                        onClick={toggleMobileMenu}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link to="/certificates" onClick={toggleMobileMenu} className='border-top'>Сертификаты</Link>
+              <Link to="/news" onClick={toggleMobileMenu}>Новости</Link>
+              <Link to="/contacts" onClick={toggleMobileMenu}>Контакты</Link>
+              <Link to="/about" onClick={toggleMobileMenu}>О нас</Link>
             </nav>
           </div>
         </div>
@@ -133,4 +223,5 @@ const Header: React.FC = () => {
     </header>
   );
 };
+
 export { Header };
