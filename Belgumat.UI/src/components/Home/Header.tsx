@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Phone, Instagram, Music, Globe, Menu, X } from 'lucide-react';
-import logo from "../../assets/logo.png";
+import logo from "../../assets/Home/logo.png";
 
 
 const Header: React.FC = () => {
