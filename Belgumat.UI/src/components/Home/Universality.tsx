@@ -1,6 +1,7 @@
 import React from 'react';
+import '../../styles/Universality.scss';
 
-export default function Universality() {
+const Universality: React.FC = () => {
   return (
     <section className="universality">
       <div className="container">
@@ -49,7 +50,17 @@ export default function Universality() {
             </div>
           </div>
         </div>
+        
+        <div className="universality__fruits">
+          <img src="/image 5.png" alt="Фрукт 1" className="universality__fruit" />
+          <img src="/image 6.png" alt="Фрукт 2" className="universality__fruit" />
+          <img src="/image 9.png" alt="Фрукт 3" className="universality__fruit" />
+          <img src="/image 11.png" alt="Фрукт 4" className="universality__fruit" />
+          <img src="/image 13.png" alt="Фрукт 5" className="universality__fruit" />
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export { Universality };

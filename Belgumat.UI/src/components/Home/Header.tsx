@@ -3,6 +3,7 @@ import { Search, Phone, Instagram, Music, Globe, Menu, X, ChevronDown, ChevronUp
 import logo from "../../assets/Home/logo.png";
 import { Link } from 'react-router-dom'; // Импортируем Link для навигации
 
+
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
