@@ -99,22 +99,12 @@
   height: 100%;
 }
 
-.uniqueness-circle {
-  position: relative;
-  width: 12rem;
-  height: 12rem;
-  background: linear-gradient(to bottom right, #fbbf24, #059669);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .uniqueness-badge {
   position: absolute;
   top: -1rem;
   right: -1rem;
-  background: #fbbf24;
+  background:  #fbc438;
   border-radius: 50%;
   padding: 0.75rem;
 }
@@ -147,4 +137,60 @@
   font-weight: 600;
   margin-bottom: 1.5rem;
   color: #15803d;
+}
+.uniqueness-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.uniqueness-image {
+  width: 20rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.uniqueness-circle {
+  /* Ваши существующие стили для круга */
+  position: relative;
+  width: 21rem;
+  height: 21rem;
+  background: linear-gradient(to bottom right, #fbbf24, #059669);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .uniqueness-grid {
+    flex-direction: column;
+  }
+  
+  .uniqueness-visual {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  
+  .uniqueness-image {
+    max-width: 20rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .uniqueness-visual {
+    flex-direction: column;
+  }
+  
+  .uniqueness-image {
+    max-width: 20rem;
+  }
 }
