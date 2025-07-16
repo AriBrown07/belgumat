@@ -1,6 +1,7 @@
 import React from 'react';
-import { Leaf, Sprout, Lightbulb } from 'lucide-react';
-
+import { Leaf, Lightbulb } from 'lucide-react';
+import uniquenessImage from "../images/unique.png";
+import "../../styles/Uniqueness.scss"
 
 const Uniqueness: React.FC = () => {
   return (
@@ -17,11 +18,17 @@ const Uniqueness: React.FC = () => {
           <div className="uniqueness-grid">
             <div className="uniqueness-visual">
               <div className="uniqueness-circle">
-                <Sprout className="icon-lg" />
+                <img
+                  src={uniquenessImage}
+                  alt="Экологически чистое удобрение"
+                  className="uniqueness-image"
+                />
                 <div className="uniqueness-badge">
                   <Leaf className="icon-sm" />
                 </div>
               </div>
+              {/* Добавленное изображение */}
+
             </div>
 
             <div className="uniqueness-content">
