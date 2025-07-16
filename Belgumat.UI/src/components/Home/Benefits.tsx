@@ -1,77 +1,83 @@
 import React from 'react';
-import { Shield, Droplets, Leaf, Sun, CheckCircle, TrendingUp } from 'lucide-react';
+import { Lightbulb, Sprout, Shield, HandHeart, Zap, Droplets, TrendingUp, Bug, Leaf, Apple } from 'lucide-react';
+import '../../styles/Benefits.scss';
 
-export default function Benefits() {
-  const benefits = [
+const Benefits: React.FC = () => {
+  const advantages = [
     {
-      icon: <Shield />,
-      title: "Увеличивает устойчивость семян, корневой системы к неблагоприятным внешним условиям",
-      description: "Повышает сопротивляемость растений к стрессам и болезням"
+      icon: Sprout,
+      text: "улучшает всхожесть семян, качество рассады и приживаемость черенков",
+      position: { top: '15%', left: '5%' }
     },
     {
-      icon: <Droplets />,
-      title: "Улучшает водный режим растений, способствует более полному усвоению",
-      description: "Оптимизирует водный баланс и питание растений"
+      icon: Shield,
+      text: "повышает устойчивость растений к заболеваниям",
+      position: { top: '15%', right: '5%' }
     },
     {
-      icon: <Leaf />,
-      title: "Укрепляет иммунную систему",
-      description: "Повышает естественную защиту растений"
+      icon: HandHeart,
+      text: "смягчает стрессы рассады при пересадке",
+      position: { top: '35%', left: '5%' }
     },
     {
-      icon: <Sun />,
-      title: "Повышает засухо- и солеустойчивость растений",
-      description: "Адаптирует растения к сложным климатическим условиям"
+      icon: Zap,
+      text: "способствует более полному усвоению растениями минерального питания",
+      position: { top: '35%', right: '5%' }
     },
     {
-      icon: <CheckCircle />,
-      title: "Стимулирует иммунную систему растений",
-      description: "Активирует природные защитные механизмы"
+      icon: Droplets,
+      text: "укрепляет корневую систему",
+      position: { top: '55%', left: '5%' }
     },
     {
-      icon: <TrendingUp />,
-      title: "Повышает урожайность до 15-30%",
-      description: "Значительно увеличивает продуктивность посевов"
+      icon: Leaf,
+      text: "повышает засухо- и морозоустойчивость растений",
+      position: { top: '55%', right: '5%' }
+    },
+    {
+      icon: TrendingUp,
+      text: "повышает урожайность на 15-40%",
+      position: { top: '75%', left: '5%' }
+    },
+    {
+      icon: Apple,
+      text: "понижает содержание пестицидов в плодах",
+      position: { top: '75%', right: '5%' }
+    },
+    {
+      icon: Bug,
+      text: "стимулирует иммунную систему растений",
+      position: { bottom: '10%', left: '50%', transform: 'translateX(-50%)' }
     }
   ];
 
   return (
-    <section 
-      className="benefits"
-      style={{
-        backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")'
-      }}
-    >
-      <div className="container">
-        <div className="benefits__header">
-          <h2 className="benefits__title">
-            Гумат калия «ФК»
-          </h2>
-          <p className="benefits__subtitle">
-            Основные преимущества применения удобрения
-          </p>
+    <section className="advantages-section">
+      <div className="advantages-header">
+        <div className="advantages-header-content">
+          <Lightbulb className="advantages-header-icon" />
+          <h2 className="advantages-header-title">Гумат калия «ФК»</h2>
         </div>
-
-        <div className="benefits__grid">
-          {benefits.map((benefit, index) => (
-            <div key={index} className="benefits__card">
-              <div className="content">
-                <div className="icon-wrapper">
-                  {benefit.icon}
-                </div>
-                <div className="text">
-                  <h3 className="title">
-                    {benefit.title}
-                  </h3>
-                  <p className="description">
-                    {benefit.description}
-                  </p>
-                </div>
+      </div>
+      
+      <div className="advantages-container">
+        <div className="advantages-background">
+          {advantages.map((advantage, index) => (
+            <div 
+              key={index} 
+              className="advantage-bubble"
+              style={advantage.position}
+            >
+              <div className="advantage-icon">
+                <advantage.icon />
               </div>
+              <span className="advantage-text">{advantage.text}</span>
             </div>
           ))}
         </div>
       </div>
     </section>
   );
-}
+};
+
+export { Benefits };

@@ -41,11 +41,52 @@ $shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06
 
 // Main styles
 .universality {
-  background-color: #0747a0;
+  background: linear-gradient(to bottom, $white, $green-50);
   padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
   
   .container {
     @include container;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__decorative-left,
+  &__decorative-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    opacity: 0.32;
+    pointer-events: none;
+    
+    img {
+      height: 300px;
+      width: auto;
+      object-fit: contain;
+      filter: sepia(20%) saturate(80%);
+    }
+    
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__decorative-left {
+    left: -50px;
+    
+    img {
+      transform: rotate(-10deg);
+    }
+  }
+
+  &__decorative-right {
+    right: -50px;
+    
+    img {
+      transform: rotate(10deg);
+    }
   }
 
   &__content {

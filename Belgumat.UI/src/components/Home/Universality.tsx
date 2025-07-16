@@ -5,6 +5,13 @@ const Universality: React.FC = () => {
   return (
     <section className="universality">
       <div className="container">
+        <div className="universality__decorative-left">
+          <img src="/image 12.png" alt="Хлопок" />
+        </div>
+        <div className="universality__decorative-right">
+          <img src="/image 14.png" alt="Пшеница" />
+        </div>
+        
         <div className="universality__content">
           <h2 className="universality__title">
             Универсальность

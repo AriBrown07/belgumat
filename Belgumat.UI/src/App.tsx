@@ -4,7 +4,7 @@ import { Header } from './components/Home/Header';
 import { Hero } from './components/Home/Hero';
 import { Uniqueness } from './components/Home/Uniqueness';
 import { Universality } from './components/Home/Universality';
-import Benefits from './components/Home/Benefits';
+import { Benefits } from './components/Home/Benefits';
 import { Advantages } from './components/Home/Advantages';
 import EconomicEffect from './components/Home/EconomicEffect';
 import Footer from './components/Home/Footer';
