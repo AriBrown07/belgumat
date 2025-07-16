@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { DollarSign, TrendingUp, Calculator } from 'lucide-react';
 
 export default function EconomicEffect() {
@@ -23,8 +23,8 @@ export default function EconomicEffect() {
                   Увеличение прибыли
                 </h3>
                 <p className="description">
-                  Использование гуминового удобрения Гумат калия «ФК» дает 
-                  положительный экономический эффект за счет:
+                  Использование гуминового удобрения<p></p> Гумат калия «ФК» дает положительный<p></p>
+                  экономический эффект за счет:
                 </p>
                 <ul className="list">
                   <li>
