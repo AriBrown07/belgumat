@@ -2,7 +2,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Home } from '../pages/Home/Home';
-import { Potato } from "../pages/Application/Potato"
+import { Grain } from "../pages/Application/Grain"
 
 
 export const AppRoutes: React.FC = () => {
@@ -10,7 +10,7 @@ export const AppRoutes: React.FC = () => {
     <Routes>
      
       <Route path="/" element={<Home />} />
-      <Route path="/potatoes" element={<Potato />} />
+      <Route path="/potatoes" element={<Grain />} />
 
     </Routes>
   );
