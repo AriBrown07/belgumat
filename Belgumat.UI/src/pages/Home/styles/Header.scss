@@ -167,7 +167,8 @@
     nav {
       display: flex;
       justify-content: center;
-      gap: 4rem;
+      // Increased gap for desktop navigation
+      gap: 5rem; // Adjust as needed for more space
       padding: 1rem 0;
 
       a {
@@ -179,6 +180,7 @@
         justify-content: center;
         padding: 1rem 0;
         color: #f4fcea;
+        font-size: 1.2rem; 
         font-weight: 500;
         text-decoration: none;
         transition: $transition-colors;
@@ -303,10 +305,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4rem; // This gap might be too large for an inline-block element
       padding: 1rem 0;
       color: #f4fcea;
       font-weight: 500;
+      font-size: 1.15rem;
       text-decoration: none;
       transition: $transition-colors;
 
@@ -319,12 +321,12 @@
       position: absolute;
       top: 100%;
       left: 0;
-      background: white;
-      min-width: 250px;
+      background: #e8ebd7;
+      min-width: 300px;
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
       border-radius: 4px;
       z-index: 100;
-      max-height: 400px;
+      max-height: 600px;
       overflow-y: auto;
 
       .dropdown-item {
@@ -346,7 +348,7 @@
     }
   }
 
-  // Mobile responsive styles for the header
+  // Mobile responsive styles for the header (unchanged)
   @include mobile {
     &__actions {
       &--desktop {
@@ -465,17 +467,31 @@
     }
   }
 
+  // Tablet specific styles
   @include tablet {
     &__search input {
-      width: 12rem;
+      width: 10rem;
+    }
+
+    &__nav {
+      nav {
+        // Reduced gap for tablet navigation
+        gap: 3.15rem; // Adjust as needed for tablet spacing
+
+        a {
+          // Reduced font size for tablet navigation
+          font-size: 1.1rem; // Adjust as needed for smaller font
+        }
+      }
     }
   }
 }
 
 .mobile-nav-item {
   margin-left: 0;
-  padding: 1rem 0;
+  padding: 0.3rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
   // This class also acts as a container for the mobile dropdown logic
   .mobile-nav-link {
     background: none;
@@ -496,9 +512,13 @@
   }
 
   .mobile-dropdown-menu {
-    padding-left: 1rem; // Indent dropdown items
+    // Indent dropdown items
     margin-top: 0.5rem; // Space from the parent link
-    border-top: 1px solid rgba(255, 255, 255, 0.2); // Add a border for separation
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin: 0.5rem;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 
     .mobile-dropdown-item {
       display: block;
@@ -507,9 +527,18 @@
       padding: 0.75rem 0;
       text-decoration: none;
       transition: $transition-colors;
+      border-radius: 4px;
+      margin: 0 0.5rem;
+      padding: 0.75rem 1rem;
+
+
 
       &:hover {
         color: $green-200;
+      }
+
+      &:first-child {
+        border-top: none;
       }
 
       &:last-child {
@@ -517,8 +546,4 @@
       }
     }
   }
-}
-
-.border-top {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }

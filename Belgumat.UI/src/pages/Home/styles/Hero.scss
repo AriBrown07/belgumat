@@ -7,7 +7,7 @@
   background-position: center;
   min-height: 51rem;
   @include flex-center;
-  background-image: url(../assets/Home/background1.png);
+  background-image: url(../../../assets/Home/background1.png);
 
   &::before {
     content: '';

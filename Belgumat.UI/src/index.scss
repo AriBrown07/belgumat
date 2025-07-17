@@ -1,5 +1,5 @@
-@import './styles/variables.scss';
-@import './styles/mixins.scss';
+@import './pages/Home/styles/variables.scss';
+@import './pages/Home/styles/mixins.scss';
 
 body {
   margin: 0;
@@ -38,11 +38,11 @@ code {
   font-display: swap; // Для оптимизации загрузки
 }
 
-@import './styles/Header.scss';
-@import './styles/Hero.scss';
-@import './styles/Uniqueness.scss';
+@import './pages/Home/styles/Header.scss';
+@import './pages/Home/styles/Hero.scss';
+@import './pages/Home/styles/Uniqueness.scss';
   
-@import './styles/Benefits.scss';
-@import './styles/Advantages.scss';
-@import './styles/EconomicEffect.scss';
-@import './styles/Footer.scss';
+@import './pages/Home/styles/Benefits.scss';
+@import './pages/Home/styles/Advantages.scss';
+@import './pages/Home/styles/EconomicEffect.scss';
+@import './pages/Home/styles/Footer.scss';
