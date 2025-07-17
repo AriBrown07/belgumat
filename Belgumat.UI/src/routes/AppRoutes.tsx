@@ -1,8 +1,8 @@
 // src/routes/AppRoutes.tsx
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Home } from '../pages/Home/Home';
-import { Hero } from "../pages/Home/components/Hero"
+import { Potato } from "../pages/Application/Potato"
 
 
 export const AppRoutes: React.FC = () => {
@@ -10,8 +10,7 @@ export const AppRoutes: React.FC = () => {
     <Routes>
      
       <Route path="/" element={<Home />} />
-      <Route path="/hero" element={<Hero />} />
-
+      <Route path="/potatoes" element={<Potato />} />
 
     </Routes>
   );

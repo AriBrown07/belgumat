@@ -11,8 +11,7 @@ import Footer from './components/Footer';
 const Home: React.FC = () => {
     return (
 
-        <div>
-
+        <>
             <Header />
             <Hero />
             <Uniqueness />
@@ -22,7 +21,7 @@ const Home: React.FC = () => {
             <EconomicEffect />
             <Footer />
             
-        </div>
+        </>
 
     );
 }

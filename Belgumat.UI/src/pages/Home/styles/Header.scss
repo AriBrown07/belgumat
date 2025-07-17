@@ -180,7 +180,7 @@
         justify-content: center;
         padding: 1rem 0;
         color: #f4fcea;
-        font-size: 1.2rem; 
+        font-size: 1.2rem;
         font-weight: 500;
         text-decoration: none;
         transition: $transition-colors;
@@ -200,7 +200,7 @@
     bottom: 0;
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 1000;
-    display: none; // Hidden by default, shown by JS
+    display: none; 
   }
 
   &__mobile-menu {
@@ -316,6 +316,7 @@
         color: $green-200;
       }
     }
+    
 
     .dropdown-menu {
       position: absolute;
@@ -505,7 +506,7 @@
     align-items: center; // Vertically align
     width: 100%; // Ensure it takes full width for click area
     padding: 0; // Remove padding from link as parent .mobile-nav-item has it
-
+    
     &:hover {
       color: $green-200;
     }
@@ -546,4 +547,10 @@
       }
     }
   }
+}
+
+.chevron-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
 }

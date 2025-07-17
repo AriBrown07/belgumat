@@ -128,7 +128,7 @@ const Header: React.FC = () => {
                 onClick={toggleApplicationMenu}
               >
                 Применение
-
+                <ChevronDown className="chevron-icon" />
               </button>
 
               {isApplicationOpen && (
