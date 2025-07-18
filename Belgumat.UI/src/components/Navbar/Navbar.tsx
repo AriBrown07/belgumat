@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, Phone, Instagram, Music, Globe, Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
-import logo from "../../assets/Home/logo.png";
 import { Link } from 'react-router-dom';
-import "../styles/Navbar.scss"
+import "./Navbar.scss"
+import logo from "../../assets/Home/logo.png";
 
-const Header: React.FC = () => {
+const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const [isMobileApplicationOpen, setIsMobileApplicationOpen] = useState(false);
@@ -238,4 +238,4 @@ const Header: React.FC = () => {
   );
 };
 
-export { Header };
+export { Navbar };

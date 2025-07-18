@@ -44,13 +44,13 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
 }
 
 @mixin tablet {
-  @media (min-width: 788px) and (max-width: 1024px) { // Точка останова для планшетов
+  @media (min-width: 788px) and (max-width: 1444px) { // Точка останова для планшетов
     @content;
   }
 }
 
 @mixin desktop {
-  @media (min-width: 1025px) { // Точка останова для десктопов
+  @media (min-width: 1445px) { // Точка останова для десктопов
     @content;
   }
 }
