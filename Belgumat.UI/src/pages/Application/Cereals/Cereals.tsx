@@ -1,9 +1,9 @@
 import React from 'react';
-import './Grain.scss';
+import './Cereals.scss';
 
 const Grain: React.FC = () => {
   return (
-    <div className="fertilizer-recommendations">
+    <div className="fertilizer-recommendations1">
       <div className="recommendations-header">
         <h1 className="main-title">Рекомендации по применению</h1>
         <h2 className="subtitle">органического удобрения Гумат калия</h2>
@@ -53,7 +53,7 @@ const Grain: React.FC = () => {
             
             <div className="card-section">
               <h5 className="section-title">Приготовление рабочего раствора:</h5>
-              <p className="section-text">– 1л гумат калия развести в 300л воды</p>
+              <p className="section-text">– 1л гумат калия развести в 300л воды.</p>
             </div>
             
             <div className="card-section">

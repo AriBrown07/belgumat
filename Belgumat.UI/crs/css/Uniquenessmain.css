@@ -1,0 +1,192 @@
+@charset "UTF-8";
+.uniqueness-header {
+  background: #373D26;
+  padding: 1rem 0;
+}
+
+.uniqueness-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.uniqueness-header-icon {
+  width: 2rem;
+  height: 2rem;
+  color: #fbbf24;
+}
+
+.uniqueness-header-title {
+  font-size: 1.5rem;
+  color: white;
+  margin: 0;
+}
+
+/* Section styles */
+.section {
+  padding: 3rem 0;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.section-title svg {
+  margin-right: 0.75rem;
+}
+
+/* Uniqueness section */
+.uniqueness-section {
+  background-image: url(../assets/Home/background2.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+}
+
+.uniqueness-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .uniqueness-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+.uniqueness-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.uniqueness-card {
+  background: rgba(0, 0, 0, 0.253);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.uniqueness-card p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.uniqueness-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.uniqueness-badge {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  background: #fbc438;
+  border-radius: 50%;
+  padding: 0.75rem;
+}
+
+/* Universality section */
+.universality-section {
+  background: white;
+}
+
+.universality-section .section-title {
+  color: #166534;
+}
+
+.universality-intro {
+  background: #f0fdf4;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.universality-intro p {
+  color: #374151;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.universality-subtitle {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #15803d;
+}
+
+.uniqueness-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.uniqueness-image {
+  width: 20rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+.uniqueness-image:hover {
+  transform: scale(1.02);
+}
+
+.uniqueness-circle {
+  /* Ваши существующие стили для круга */
+  position: relative;
+  width: 21rem;
+  height: 21rem;
+  background: linear-gradient(to bottom right, #fbbf24, #059669);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .uniqueness-grid {
+    flex-direction: column;
+  }
+  .uniqueness-visual {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .uniqueness-image {
+    max-width: 20rem;
+  }
+}
+@media (max-width: 480px) {
+  .uniqueness-visual {
+    flex-direction: column;
+  }
+  .uniqueness-image {
+    max-width: 20rem;
+  }
+}/*# sourceMappingURL=Uniquenessmain.css.map */

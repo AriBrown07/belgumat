@@ -1,0 +1,428 @@
+.contact-form-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #c8d6a3 0%, #b8c99a 100%);
+  padding: 40px 20px;
+  font-family: 'Arial', sans-serif;
+
+  .contact-form-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    .contact-title {
+      font-size: 2.5rem;
+      color: #2d3e2d;
+      margin-bottom: 40px;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+
+      .form-section {
+        .form-group {
+          margin-bottom: 20px;
+
+          .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #a8b8a8;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            color: #666;
+            transition: border-color 0.3s ease;
+
+            &:focus {
+              outline: none;
+              border-color: #6b8e6b;
+            }
+
+            &::placeholder {
+              color: #999;
+            }
+          }
+
+          .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #a8b8a8;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            color: #666;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+
+            &:focus {
+              outline: none;
+              border-color: #6b8e6b;
+            }
+
+            &::placeholder {
+              color: #999;
+            }
+          }
+        }
+
+        .captcha-section {
+          margin-bottom: 30px;
+
+          .captcha-label {
+            display: block;
+            margin-bottom: 15px;
+            color: #2d3e2d;
+            font-weight: 500;
+            font-size: 0.95rem;
+          }
+
+          .captcha-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+
+            .captcha-image {
+              flex-shrink: 0;
+              
+              img {
+                width: 120px;
+                height: 50px;
+                border: 2px solid #a8b8a8;
+                border-radius: 6px;
+                background: #f8f8f8;
+              }
+            }
+
+            .captcha-input {
+              flex: 1;
+              padding: 12px 15px;
+              border: 2px solid #a8b8a8;
+              border-radius: 8px;
+              background: rgba(255, 255, 255, 0.9);
+              font-size: 0.95rem;
+              color: #666;
+              transition: border-color 0.3s ease;
+
+              &:focus {
+                outline: none;
+                border-color: #6b8e6b;
+              }
+
+              &::placeholder {
+                color: #999;
+              }
+            }
+          }
+        }
+
+        .submit-button {
+          background: #6b8e6b;
+          color: white;
+          padding: 15px 40px;
+          border: none;
+          border-radius: 8px;
+          font-size: 1.1rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+
+          &:hover {
+            background: #5a7a5a;
+          }
+
+          &:active {
+            transform: translateY(1px);
+          }
+        }
+      }
+
+      .info-section {
+        .office-info {
+          background: rgba(255, 255, 255, 0.85);
+          padding: 30px;
+          border-radius: 20px;
+          margin-bottom: 30px;
+          backdrop-filter: blur(10px);
+
+          .office-title {
+            font-size: 1.4rem;
+            color: #2d3e2d;
+            margin-bottom: 20px;
+            font-weight: 500;
+          }
+
+          .contact-details {
+            .phone {
+              color: #666;
+              font-size: 1.1rem;
+              margin-bottom: 8px;
+            }
+
+            .email {
+              color: #666;
+              font-size: 1.1rem;
+              margin-bottom: 20px;
+            }
+
+            .schedule {
+              .schedule-title {
+                color: #2d3e2d;
+                font-weight: 500;
+                margin-bottom: 8px;
+              }
+
+              .schedule-time {
+                color: #666;
+                margin-bottom: 4px;
+              }
+            }
+          }
+        }
+
+        .illustration {
+          .bot-scene {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 400px;
+            padding: 20px;
+
+            .plant-icon {
+              position: relative;
+              top: -50px;
+              left: 50px;
+              z-index: 2;
+
+              .leaf {
+                position: absolute;
+                width: 30px;
+                height: 20px;
+                background: #6b8e6b;
+                border-radius: 0 100% 0 100%;
+                
+                &.leaf-left {
+                  transform: rotate(-30deg);
+                  left: -15px;
+                  top: -10px;
+                }
+                
+                &.leaf-right {
+                  transform: rotate(30deg);
+                  right: -15px;
+                  top: -10px;
+                }
+              }
+              
+              .stem {
+                width: 4px;
+                height: 20px;
+                background: #6b8e6b;
+                margin: 0 auto;
+                border-radius: 2px;
+              }
+            }
+
+            .robot-character {
+              position: relative;
+              z-index: 3;
+
+              .character-photo {
+                width: 200px;
+                height: auto;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+                .character-image {
+                  width: 100%;
+                  height: auto;
+                  display: block;
+                }
+              }
+            }
+
+            .speech-bubble {
+              position: absolute;
+              top: -20px;
+              right: -50px;
+              background: rgba(255, 255, 255, 0.95);
+              border-radius: 20px;
+              padding: 20px;
+              max-width: 280px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+              backdrop-filter: blur(10px);
+              z-index: 4;
+
+              .bubble-content {
+                font-size: 0.85rem;
+                line-height: 1.4;
+                color: #333;
+
+                p {
+                  margin-bottom: 8px;
+
+                  &:last-child {
+                    margin-bottom: 0;
+                  }
+                }
+              }
+
+              .bubble-tail {
+                position: absolute;
+                bottom: -10px;
+                left: 30px;
+                width: 0;
+                height: 0;
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-top: 15px solid rgba(255, 255, 255, 0.95);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-form-container {
+    padding: 20px 10px;
+
+    .contact-form-wrapper {
+      .contact-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .contact-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+
+        .form-section {
+          .form-group {
+            .form-input,
+            .form-textarea {
+              width: calc(100% - 40px);
+              box-sizing: border-box;
+            }
+          }
+
+          .captcha-section {
+            .captcha-container {
+              flex-direction: column;
+              align-items: stretch;
+              gap: 10px;
+
+              .captcha-image {
+                align-self: center;
+              }
+
+              .captcha-input {
+                width: calc(100% - 30px);
+                box-sizing: border-box;
+              }
+            }
+          }
+
+          .submit-button {
+            width: 100%;
+            padding: 15px 20px;
+          }
+        }
+
+        .info-section {
+          .office-info {
+            padding: 20px;
+            margin-bottom: 20px;
+          }
+
+          .illustration {
+            .bot-scene {
+              height: auto;
+              flex-direction: column;
+              align-items: center;
+              gap: 20px;
+              padding: 15px;
+
+              .plant-icon {
+                position: static;
+                order: 1;
+              }
+
+              .character-photo {
+                order: 2;
+                
+                .character-image {
+                  max-width: 150px;
+                  height: auto;
+                }
+              }
+              
+              .speech-bubble {
+                position: static;
+                order: 3;
+                max-width: 100%;
+                margin: 0;
+
+                .bubble-tail {
+                  top: -10px;
+                  left: 30px;
+                  border-left: 15px solid transparent;
+                  border-right: 15px solid transparent;
+                  border-top: 15px solid rgba(255, 255, 255, 0.95);
+                  border-bottom: none;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Дополнительные стили для очень маленьких экранов
+  @media (max-width: 480px) {
+    .contact-form-container {
+      padding: 15px 5px;
+
+      .contact-form-wrapper {
+        .contact-title {
+          font-size: 1.8rem;
+        }
+
+        .contact-content {
+          .form-section {
+            .form-group {
+              .form-input,
+              .form-textarea {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+              }
+            }
+          }
+
+          .info-section {
+            .office-info {
+              padding: 15px;
+            }
+
+            .illustration {
+              .bot-scene {
+                .speech-bubble {
+                  padding: 15px;
+                  font-size: 0.8rem;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
