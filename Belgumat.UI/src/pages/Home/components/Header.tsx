@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Search, Phone, Instagram, Music, Globe, Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
 import logo from "../../../assets/Home/logo.png";
-import { Link } from 'react-router-dom'; 
-
+import { Link } from 'react-router-dom';
+import "../styles/Header.scss"
 
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const [isMobileApplicationOpen, setIsMobileApplicationOpen] = useState(false);
+  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState("RU");
+
+  const languageDropdownRef = useRef<HTMLDivElement>(null);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -20,6 +24,28 @@ const Header: React.FC = () => {
   const toggleMobileApplicationMenu = () => {
     setIsMobileApplicationOpen(!isMobileApplicationOpen);
   };
+
+  const toggleLanguageDropdown = () => {
+    setIsLanguageDropdownOpen((prev) => !prev);
+  };
+
+  const handleLanguageChange = (lang: string) => {
+    setCurrentLanguage(lang);
+    setIsLanguageDropdownOpen(false);
+    console.log(`Язык изменен на: ${lang}`);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (languageDropdownRef.current && !languageDropdownRef.current.contains(event.target as Node)) {
+        setIsLanguageDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const applicationItems = [
     { name: "Зерновые злаковые культуры", path: "/cereals" },
@@ -40,18 +66,14 @@ const Header: React.FC = () => {
 
   return (
     <header className="header">
-      {/* Top header */}
       <div className="header__top">
         <div className="container">
-          {/* Logo */}
           <div className="header__logo">
             <img src={logo} alt='Арепей НК' className='header__logo-icon' />
           </div>
 
-          {/* Desktop actions */}
           <div className="header__actions header__actions--desktop">
-            {/* Search */}
-            <div className="header__search">
+            <div className="search">
               <input
                 type="text"
                 placeholder="Поиск по сайту"
@@ -59,50 +81,58 @@ const Header: React.FC = () => {
               <Search className="search-icon" />
             </div>
 
-            {/* Social icons */}
-            <div className="header__social">
-              <button className="phone">
+            <div className="social-icons">
+              <button className="icon-btn phone">
                 <Phone />
               </button>
-              <button className="instagram">
+              <button className="icon-btn instagram">
                 <Instagram />
               </button>
-              <button className="tiktok">
+              <button className="icon-btn tiktok">
                 <Music />
               </button>
             </div>
 
-            {/* Language switcher */}
-            <div className="header__language">
-              <Globe />
-              <button>RU</button>
+            <div className="lang-dropdown" ref={languageDropdownRef}>
+              <button className="lang-dropdown__toggle" onClick={toggleLanguageDropdown}>
+                <Globe />
+                <span>{currentLanguage}</span>
+                {isLanguageDropdownOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+              <div className={`lang-dropdown__menu ${isLanguageDropdownOpen ? 'is-open' : ''}`}>
+                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("RU")}>Русский</button>
+                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("EN")}>English</button>
+              </div>
             </div>
           </div>
 
-          {/* Mobile actions */}
           <div className="header__actions header__actions--mobile">
-            {/* Social icons */}
-            <div className="header__social">
-              <button className="phone">
+            <div className="social-icons">
+              <button className="icon-btn phone">
                 <Phone />
               </button>
-              <button className="instagram">
+              <button className="icon-btn instagram">
                 <Instagram />
               </button>
-              <button className="tiktok">
+              <button className="icon-btn tiktok">
                 <Music />
               </button>
             </div>
 
-            {/* Language switcher */}
-            <div className="header__language">
-              <Globe />
-              <button>RU</button>
+            <div className="lang-dropdown" ref={languageDropdownRef}>
+              <button className="lang-dropdown__toggle" onClick={toggleLanguageDropdown}>
+                <Globe />
+                <span>{currentLanguage}</span>
+                {isLanguageDropdownOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+              <div className={`lang-dropdown__menu ${isLanguageDropdownOpen ? 'is-open' : ''}`}>
+                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("RU")}>Русский</button>
+                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("EN")}>English</button>
+              </div>
             </div>
 
-            {/* Mobile menu button */}
             <button
-              className="header__mobile-menu-btn"
+              className="header__menu-btn"
               onClick={toggleMobileMenu}
             >
               <Menu />
@@ -111,15 +141,13 @@ const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Desktop Navigation menu */}
       <div className="header__nav header__nav--desktop">
         <div className="container">
           <nav>
             <Link to="/">Главная</Link>
 
-            {/* Кнопка "Применение" с выпадающим меню */}
             <div
-              className="nav-item-with-dropdown"
+              className="nav-item-dropdown"
               onMouseEnter={() => setIsApplicationOpen(true)}
               onMouseLeave={() => setIsApplicationOpen(false)}
             >
@@ -128,26 +156,24 @@ const Header: React.FC = () => {
                 onClick={toggleApplicationMenu}
               >
                 Применение
-                <ChevronDown className="chevron-icon" />
+                {isApplicationOpen ? <ChevronUp className="chevron-icon" /> : <ChevronDown className="chevron-icon" />}
               </button>
 
-              {isApplicationOpen && (
-                <div
-                  className="dropdown-menu"
-                  onMouseLeave={() => setIsApplicationOpen(false)}
-                >
-                  {applicationItems.map((item, index) => (
-                    <Link
-                      key={index}
-                      to={item.path}
-                      className="dropdown-item"
-                      onClick={() => setIsApplicationOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
+              <div
+                className={`dropdown-menu ${isApplicationOpen ? 'is-open' : ''}`}
+                onMouseLeave={() => setIsApplicationOpen(false)}
+              >
+                {applicationItems.map((item, index) => (
+                  <Link
+                    key={index}
+                    to={item.path}
+                    className="dropdown-item"
+                    onClick={() => setIsApplicationOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <Link to="/certificates">Сертификаты</Link>
@@ -158,69 +184,56 @@ const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile menu overlay */}
-      {isMobileMenuOpen && (
-        <div className="header__mobile-overlay" onClick={toggleMobileMenu}>
-          <div className="header__mobile-menu" onClick={(e) => e.stopPropagation()}>
-            {/* Close button */}
-            <button
-              className="header__mobile-close"
-              onClick={toggleMobileMenu}
-            >
-              <X />
-            </button>
+      <div className={`mobile-overlay ${isMobileMenuOpen ? 'is-open' : ''}`} onClick={toggleMobileMenu}>
+        <div className={`mobile-menu ${isMobileMenuOpen ? 'is-open' : ''}`} onClick={(e) => e.stopPropagation()}>
+          <button
+            className="mobile-menu__close-btn"
+            onClick={toggleMobileMenu}
+          >
+            <X />
+          </button>
 
-            {/* Mobile search */}
-            <div className="header__mobile-search">
-              <input
-                type="text"
-                placeholder="Поиск по сайту"
-              />
-              <Search className="search-icon" />
+          <div className="mobile-search">
+            <input
+              type="text"
+              placeholder="Поиск по сайту"
+            />
+            <Search className="search-icon" />
+          </div>
+
+          <nav className="mobile-nav">
+            <Link to="/" onClick={toggleMobileMenu}>Главная</Link>
+
+            <div className="mobile-nav__item">
+              <button
+                className="mobile-nav__link"
+                onClick={toggleMobileApplicationMenu}
+              >
+                Применение
+                {isMobileApplicationOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+
+              <div className={`mobile-dropdown-menu ${isMobileApplicationOpen ? 'is-open' : ''}`}>
+                {applicationItems.map((item, index) => (
+                  <Link
+                    key={index}
+                    to={item.path}
+                    className="mobile-dropdown-item"
+                    onClick={toggleMobileMenu}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            {/* Mobile navigation */}
-            <nav className="header__mobile-nav">
-              <Link to="/" onClick={toggleMobileMenu}>Главная</Link>
-
-              {/* Мобильное меню "Применение" */}
-              <div className="mobile-nav-item">
-                <Link to="/">
-                  <button
-                    className="mobile-nav-link"
-                    onClick={toggleMobileApplicationMenu}
-                  >
-                    Применение
-                     
-                    
-                    {isMobileApplicationOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </button>
-                </Link>
-
-                {isMobileApplicationOpen && (
-                  <div className="mobile-dropdown-menu">
-                    {applicationItems.map((item, index) => (
-                      <Link
-                        key={index}
-                        to={item.path}
-                        className="mobile-dropdown-item"
-                        onClick={toggleMobileMenu}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <Link to="/certificates" onClick={toggleMobileMenu} className='border-top'>Сертификаты</Link>
-              <Link to="/news" onClick={toggleMobileMenu}>Новости</Link>
-              <Link to="/contacts" onClick={toggleMobileMenu}>Контакты</Link>
-              <Link to="/about" onClick={toggleMobileMenu}>О нас</Link>
-            </nav>
-          </div>
+            <Link to="/certificates" onClick={toggleMobileMenu} className='border-top'>Сертификаты</Link>
+            <Link to="/news" onClick={toggleMobileMenu}>Новости</Link>
+            <Link to="/contacts" onClick={toggleMobileMenu}>Контакты</Link>
+            <Link to="/about" onClick={toggleMobileMenu}>О нас</Link>
+          </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 };

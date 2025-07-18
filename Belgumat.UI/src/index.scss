@@ -1,6 +1,3 @@
-@import './pages/Home/styles/variables.scss';
-@import './pages/Home/styles/mixins.scss';
-
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -38,11 +35,6 @@ code {
   font-display: swap; // Для оптимизации загрузки
 }
 
-@import './pages/Home/styles/Header.scss';
-@import './pages/Home/styles/Hero.scss';
-@import './pages/Home/styles/Uniqueness.scss';
-  
-@import './pages/Home/styles/Benefits.scss';
 @import './pages/Home/styles/Advantages.scss';
 @import './pages/Home/styles/EconomicEffect.scss';
 @import './pages/Home/styles/Footer.scss';
