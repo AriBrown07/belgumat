@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Contact.scss';
 import { Chatbot } from '../Home/components/Chatbot';
+import emailjs from '@emailjs/browser';
+
+// Инициализация emailjs
+emailjs.init('aRC8Um7Vb3Z8q6xTO');
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -12,28 +16,195 @@ const Contact: React.FC = () => {
     captcha: ''
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+  const [errors, setErrors] = useState({
+    fio: '',
+    phone: '',
+    email: '',
+    captcha: '',
+    message: ''
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<null | 'success' | 'error'>(null);
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [emailTouched, setEmailTouched] = useState(false);
+
+  // Валидация телефона
+  const validatePhone = (phone: string): boolean => {
+    const digits = phone.replace(/\D/g, '');
+    const phoneRegex = /^(\+375|80)(29|25|44|33|17)\d{7}$/;
+    return phoneRegex.test(phone) && digits.length === 12;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Валидация email
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  // Валидация телефона в реальном времени
+  useEffect(() => {
+    if (phoneTouched) {
+      if (!formData.phone.trim()) {
+        setErrors(prev => ({ ...prev, phone: 'Поле обязательно для заполнения' }));
+      } else if (!validatePhone(formData.phone)) {
+        setErrors(prev => ({
+          ...prev,
+          phone: 'Введите корректный номер (например: +375291234567)'
+        }));
+      } else {
+        setErrors(prev => ({ ...prev, phone: '' }));
+      }
+    }
+  }, [formData.phone, phoneTouched]);
+
+  // Валидация email в реальном времени
+  useEffect(() => {
+    if (emailTouched) {
+      if (!formData.email.trim()) {
+        setErrors(prev => ({ ...prev, email: 'Поле обязательно для заполнения' }));
+      } else if (!validateEmail(formData.email)) {
+        setErrors(prev => ({
+          ...prev,
+          email: 'Введите корректный email (например: example@mail.com)'
+        }));
+      } else {
+        setErrors(prev => ({ ...prev, email: '' }));
+      }
+    }
+  }, [formData.email, emailTouched]);
+
+  // Валидация формы перед отправкой
+  const validateForm = (): boolean => {
+    let valid = true;
+    const newErrors = { ...errors };
+
+    if (!formData.fio.trim()) {
+      newErrors.fio = 'Поле обязательно для заполнения';
+      valid = false;
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Поле обязательно для заполнения';
+      valid = false;
+    }
+
+    if (!formData.phone.trim() || !validatePhone(formData.phone)) {
+      newErrors.phone = 'Введите корректный номер';
+      valid = false;
+    }
+
+    if (!formData.email.trim() || !validateEmail(formData.email)) {
+      newErrors.email = 'Введите корректный email';
+      valid = false;
+    }
+
+    if (!formData.captcha.trim()) {
+      newErrors.captcha = 'Поле обязательно для заполнения';
+      valid = false;
+    }
+
+    setErrors(newErrors);
+    return valid;
+  };
+
+  // Обработка изменений полей, включая автоформат номера телефона
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    let newValue = value;
+
+    if (name === 'phone') {
+      if (/^[78]/.test(value) && !value.startsWith('+')) {
+        newValue = '+7' + value.slice(1);
+      } else if (/^0/.test(value) && !value.startsWith('+375')) {
+        newValue = '+375' + value.slice(1);
+      }
+
+      const digits = newValue.replace(/\D/g, '');
+      if (digits.length > 12) return;
+    }
+
+    setFormData(prev => ({
+      ...prev,
+      [name]: newValue
+    }));
+
+    if (errors[name as keyof typeof errors]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  };
+
+  // Потеря фокуса — активируем валидацию
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const { name } = e.target;
+    if (name === 'phone') setPhoneTouched(true);
+    if (name === 'email') setEmailTouched(true);
+  };
+
+  // Отправка формы
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Здесь можно добавить отправку данных на сервер
+    setPhoneTouched(true);
+    setEmailTouched(true);
+
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      await emailjs.send(
+        'service_0p6i8dw',
+        'template_cf6kl9v',
+        {
+          from_name: formData.fio,
+          from_email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          message: formData.message
+        }
+      );
+
+      setSubmitStatus('success');
+      setFormData({
+        fio: '',
+        phone: '',
+        email: '',
+        company: '',
+        message: '',
+        captcha: ''
+      });
+      setPhoneTouched(false);
+      setEmailTouched(false);
+    } catch (error) {
+      console.error('Ошибка при отправке формы:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="contact-page">
       <div className="contact-container">
         <h1 className="page-title">Свяжитесь с нами</h1>
-        
+
         <div className="contact-grid">
-          {/* Форма обратной связи */}
           <div className="contact-form">
+            {submitStatus === 'success' && (
+              <div className="alert alert-success">
+                Спасибо! Ваше сообщение отправлено.
+              </div>
+            )}
+            {submitStatus === 'error' && (
+              <div className="alert alert-error">
+                Ошибка при отправке. Попробуйте позже.
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <input
@@ -42,21 +213,24 @@ const Contact: React.FC = () => {
                   placeholder="ФИО *"
                   value={formData.fio}
                   onChange={handleInputChange}
-                  required
+                  className={errors.fio ? 'error' : ''}
                 />
+                {errors.fio && <span className="error-message">{errors.fio}</span>}
               </div>
-              
+
               <div className="form-group">
                 <input
                   type="tel"
                   name="phone"
-                  placeholder="Телефон *"
+                  placeholder="Телефон * (например: +375291234567)"
                   value={formData.phone}
                   onChange={handleInputChange}
-                  required
+                  onBlur={handleBlur}
+                  className={errors.phone ? 'error' : ''}
                 />
+                {errors.phone && <span className="error-message">{errors.phone}</span>}
               </div>
-              
+
               <div className="form-group">
                 <input
                   type="email"
@@ -64,10 +238,12 @@ const Contact: React.FC = () => {
                   placeholder="Email *"
                   value={formData.email}
                   onChange={handleInputChange}
-                  required
+                  onBlur={handleBlur}
+                  className={errors.email ? 'error' : ''}
                 />
+                {errors.email && <span className="error-message">{errors.email}</span>}
               </div>
-              
+
               <div className="form-group">
                 <input
                   type="text"
@@ -77,7 +253,7 @@ const Contact: React.FC = () => {
                   onChange={handleInputChange}
                 />
               </div>
-              
+
               <div className="form-group">
                 <textarea
                   name="message"
@@ -85,15 +261,16 @@ const Contact: React.FC = () => {
                   value={formData.message}
                   onChange={handleInputChange}
                   rows={5}
-                  required
+                  className={errors.message ? 'error' : ''}
                 />
+                {errors.message && <span className="error-message">{errors.message}</span>}
               </div>
-              
+
               <div className="captcha-group">
                 <div className="captcha-image">
                   <img 
                     src="/path-to-captcha-image.png" 
-                    alt="Капча"
+                    alt="Капча" 
                   />
                 </div>
                 <input
@@ -102,17 +279,22 @@ const Contact: React.FC = () => {
                   placeholder="Введите код с картинки *"
                   value={formData.captcha}
                   onChange={handleInputChange}
-                  required
+                  className={errors.captcha ? 'error' : ''}
                 />
+                {errors.captcha && <span className="error-message">{errors.captcha}</span>}
               </div>
-              
-              <button type="submit" className="submit-btn">
-                Отправить сообщение
+
+              <button
+                type="submit"
+                className="submit-btn"
+                disabled={isSubmitting || !!errors.phone || !!errors.email}
+              >
+                {isSubmitting ? 'Отправка...' : 'Отправить сообщение'}
               </button>
             </form>
           </div>
 
-          {/* Информационный блок */}
+          {/* Блок контактов и чатбот */}
           <div className="contact-info">
             <div className="office-card">
               <h3>Контактная информация</h3>
@@ -133,31 +315,21 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            {/* Чат-бот */}
             <div className="chatbot-wrapper">
               <div className="chatbot-header">
-                
                 <div className="chatbot-container">
-                <Chatbot />
+                  <Chatbot />
                 </div>
-
-                <img 
-                  src="Bot.png" 
+                <img
+                  src="Bot.png"
                   alt="Грунтник"
                   className="bot-avatar"
                 />
-
-    
-              
                 <div className="bot-intro">
-                  <h4>Грунтник</h4>
+                  <h4>Грунтик</h4>
                   <p>Ваш персональный помощник</p>
                 </div>
               </div>
-              
-           
-              
-              
             </div>
           </div>
         </div>
