@@ -1,70 +1,69 @@
 import React from 'react';
-import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+import logoImage from '../../../assets/Home/logo.png';
+import '../styles/Footer.scss'
 
-export default function Footer() {
+const Footer: React.FC = () => {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer__grid">
-          <div className="footer__section">
-            <div className="logo">
-              <div className="badge">
-                ООО
-              </div>
-              <div className="name">АРБЕЛЕЙ НК</div>
+      <div className="footer__container">
+        <div className="footer__content">
+          <div className="footer__brand">
+            <div className="footer__logo">
+              <img src={logoImage} alt="АРБЕЛЕЙ НК" className="footer__logo-image" />
             </div>
-            <p className="description">
-              Производство и поставка высококачественных 
-              органических удобрений для сельского хозяйства
+            <p className="footer__description">
+              Производство и поставка высококачественных органических удобрений для сельского хозяйства
             </p>
           </div>
 
           <div className="footer__section">
-            <h3 className="title">Контакты</h3>
-            <ul className="contacts">
-              <li>
-                <Phone />
-                8 (800) 123-45-67
+            <h3 className="footer__title">Контакты</h3>
+            <ul className="footer__list">
+              <li className="footer__item">
+                <span className="footer__icon">📞</span>
+                +375 44 735-54-11 
               </li>
-              <li>
-                <Mail />
-                info@arbelei.ru
+              <li className="footer__item">
+                <span className="footer__icon">✉️</span>
+                arepej@yandex.ru
               </li>
-              <li>
-                <MapPin />
-                Москва, Россия
+              <li className="footer__item">
+                <span className="footer__icon">📍</span>
+                 Брест, Республика Беларусь
               </li>
             </ul>
           </div>
 
           <div className="footer__section">
-            <h3 className="title">Продукция</h3>
-            <ul className="links">
-              <li><a href="#">Гумат калия</a></li>
-              <li><a href="#">Органические удобрения</a></li>
-              <li><a href="#">Стимуляторы роста</a></li>
-              <li><a href="#">Сертификаты</a></li>
+            <h3 className="footer__title">Продукция</h3>
+            <ul className="footer__list">
+              <li className="footer__item">Гумат калия</li>
+              <li className="footer__item">Рекомендации по применению</li>
+              <li className="footer__item">Сертификаты</li>
             </ul>
           </div>
 
           <div className="footer__section">
-            <h3 className="title">Поддержка</h3>
-            <ul className="links">
-              <li><a href="#">Консультации</a></li>
-              <li><a href="#">Техническая поддержка</a></li>
-              <li><a href="#">Документация</a></li>
+            <h3 className="footer__title">Поддержка</h3>
+            <ul className="footer__list">
+              <li className="footer__item">Техническая поддержка</li>
+              <li className="footer__item">Консультации</li>
+              <li className="footer__item">Документация</li>
             </ul>
-            <button className="support-button">
-              <MessageCircle />
-              Написать нам
+            <button className="footer__cta-button">
+              ✉️ Написать нам
             </button>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <p>&copy; 2024 ООО «АРБЕЛЕЙ НК». Все права защищены.</p>
+          <p className="footer__copyright">
+            © 2025 ООО «АРЕПЕЙ НК». Все права защищены.
+          </p>
         </div>
       </div>
     </footer>
   );
-}
+};
+
+export { Footer };
