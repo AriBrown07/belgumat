@@ -43,14 +43,20 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
   }
 }
 
+@mixin small-mobile {
+  @media (max-width: 400px) { // Точка останова для очень маленьких мобильных устройств
+    @content;
+  }
+}
+
 @mixin tablet {
-  @media (min-width: 788px) and (max-width: 1024px) { // Точка останова для планшетов
+  @media (min-width: 788px) and (max-width: 1444px) { // Точка останова для планшетов
     @content;
   }
 }
 
 @mixin desktop {
-  @media (min-width: 1025px) { // Точка останова для десктопов
+  @media (min-width: 1445px) { // Точка останова для десктопов
     @content;
   }
 }
@@ -75,7 +81,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
 
     &-icon {
       width: auto;
-      height: 4em; // Размер по умолчанию для десктопа
+      height: 4em; // Default size for desktop
     }
   }
 
@@ -85,11 +91,11 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     gap: 1rem;
 
     &--mobile {
-      display: none; // Скрыто по умолчанию, отображается на мобильных устройствах
+      display: none; // Hidden by default, displayed on mobile
     }
   }
 
-  .search { // Изменено с .header__search
+  .search {
     position: relative;
 
     input {
@@ -99,7 +105,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
       padding: 0.8rem 1.4rem;
       padding-right: 3.5rem;
       font-size: 0.875rem;
-      width: 16rem; // Ширина для десктопа
+      width: 16rem; // Width for desktop
       transition: border-color 0.25s ease;
 
       &:focus {
@@ -123,12 +129,12 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .social-icons { // Изменено с .header__social
+  .social-icons {
     display: flex;
     align-items: center;
     gap: 0.9rem;
 
-    .icon-btn { // Изменено с button
+    .icon-btn {
       width: 2.6rem;
       height: 2.6rem;
       border-radius: $border-radius-full;
@@ -159,7 +165,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .lang-dropdown { // Изменено с .header__language-dropdown
+  .lang-dropdown {
     position: relative;
     display: flex;
     align-items: center;
@@ -168,7 +174,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     border: 1px solid #d1d5db;
     cursor: pointer;
 
-    &__toggle { // Изменено с .header__language-toggle
+    &__toggle {
       display: flex;
       align-items: center;
       gap: 0.25rem;
@@ -200,7 +206,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .lang-dropdown__menu { // Изменено с .language-dropdown-menu
+  .lang-dropdown__menu {
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 0;
@@ -221,7 +227,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
       visibility: visible;
     }
 
-    .lang-dropdown__item { // Изменено с .language-dropdown-item
+    .lang-dropdown__item {
       display: block;
       width: 100%;
       padding: 0.75rem 1rem;
@@ -244,7 +250,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  &__menu-btn { // Изменено с .header__mobile-menu-btn
+  &__menu-btn {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: $border-radius;
@@ -303,7 +309,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .nav-item-dropdown { // Изменено с .nav-item-with-dropdown
+  .nav-item-dropdown {
     position: relative;
     display: inline-block;
 
@@ -367,7 +373,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .mobile-overlay { // Изменено с .header__mobile-overlay
+  .mobile-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -385,10 +391,13 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .mobile-menu { // Изменено с .header__mobile-menu
+  .mobile-menu {
     position: absolute;
     top: 0;
-    right: 0;
+    // Original values that make it open from right:
+    right: 0; // Menu starts at the right edge
+    left: auto; // Ensure left is not set to 0
+
     width: 320px;
     max-width: 90vw;
     height: 100vh;
@@ -396,14 +405,14 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     backdrop-filter: blur(10px);
     padding: 1rem;
     overflow-y: auto;
-    transform: translateX(100%);
+    transform: translateX(100%); // Hidden by being pushed 100% of its width to the right
     transition: $transition-transform;
 
     &.is-open {
-      transform: translateX(0);
+      transform: translateX(0); // Moves to its original position (right: 0)
     }
 
-    &__close-btn { // Изменено с .header__mobile-close
+    &__close-btn {
       position: absolute;
       top: 1.3rem;
       right: 1.3rem;
@@ -422,7 +431,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .mobile-search { // Изменено с .header__mobile-search
+  .mobile-search {
     margin-top: 3rem;
     margin-bottom: 2rem;
     position: relative;
@@ -458,7 +467,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .mobile-nav { // Изменено с .header__mobile-nav
+  .mobile-nav {
     a {
       margin-left: 0.7rem;
       display: block;
@@ -479,14 +488,14 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
       }
     }
 
-    &__item { // Изменено с .mobile-nav-item
+    &__item {
       margin-left: 0;
       padding: 0.2rem 0;
       margin-top: 1.2rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    &__link { // Изменено с .mobile-nav-link
+    &__link {
       background: none;
       border: none;
       color: #f4fcea;
@@ -505,7 +514,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
   }
 
-  .mobile-dropdown-menu { // Изменено с .mobile-dropdown-menu
+  .mobile-dropdown-menu {
     margin-top: 0.5rem;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 6px;
@@ -594,6 +603,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
 
       &__toggle {
         padding: 0;
+
         svg {
           width: 0.75rem;
           height: 0.75rem;
@@ -611,6 +621,7 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
 
       &__menu {
         top: calc(100% + 0.3rem);
+
         .lang-dropdown__item {
           font-size: 0.75rem;
           padding: 0.5rem 0.8rem;
@@ -645,11 +656,12 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
     }
 
     .mobile-menu {
-      width: 100%;
-      max-width: none;
-      left: 0;
-      right: auto;
-      padding: 1rem;
+      // Reverted changes to make it open from the right
+      width: 320px; /* Keep original width from main .mobile-menu block */
+      max-width: 90vw; /* Keep original max-width from main .mobile-menu block */
+      left: auto; /* Ensure it's not fixed to the left */
+      right: 0; /* Align to the right edge */
+      padding: 1rem; /* Revert padding for consistency with original mobile styles */
       box-sizing: border-box;
     }
 
@@ -671,6 +683,99 @@ $transition-height-opacity: max-height 0.3s ease-in-out, opacity 0.3s ease-in-ou
         left: 0;
         right: 0;
         box-sizing: border-box;
+      }
+    }
+
+    // Styles for very small mobile devices (up to 400px)
+    @include small-mobile {
+      &__logo {
+        &-icon {
+          height: 2.5em; // Slightly smaller logo on very small screens
+        }
+      }
+
+      &__actions {
+        gap: 0.3rem; // Reduce gap between action icons
+
+        &--mobile {
+          .social-icons {
+            gap: 0.2rem; // Even smaller gap for social icons
+            .icon-btn {
+              width: 1.8rem;
+              height: 1.8rem;
+              svg {
+                width: 0.7rem;
+                height: 0.7rem;
+              }
+            }
+          }
+          .lang-dropdown {
+            padding: 0.3rem 0.5rem; // Smaller padding for language dropdown
+            &__toggle {
+              span {
+                font-size: 0.6rem; // Smaller font size for language text
+              }
+            }
+          }
+          .search {
+            input {
+              padding: 0.4rem 0.7rem; // Smaller padding for search input
+              font-size: 0.7rem; // Smaller font size for search input
+              padding-right: 1.8rem;
+            }
+            .search-icon {
+              width: 0.8rem;
+              height: 0.8rem;
+              right: 0.4rem;
+            }
+          }
+        }
+      }
+      &__menu-btn {
+        width: 2rem;
+        height: 2rem;
+        svg {
+          width: 0.9rem;
+          height: 0.9rem;
+        }
+      }
+
+      .mobile-menu {
+        width: 280px; // A bit narrower for very small screens
+        max-width: 95vw; // Allow it to take more width if needed
+        padding: 0.8rem; // Slightly less padding
+      }
+
+      .mobile-search {
+        margin-top: 3.5rem; // Reduce top margin
+        margin-bottom: 1.5rem; // Reduce bottom margin
+        input {
+          padding: 0.6rem 0.8rem; // Adjust padding
+          padding-right: 2.2rem; // Adjust padding for icon
+          font-size: 0.8rem; // Adjust font size
+        }
+        .search-icon {
+          width: 0.9rem;
+          height: 0.9rem;
+        }
+      }
+
+      .mobile-nav {
+        a {
+          font-size: 1rem; // Smaller font for mobile nav links
+          padding: 0.8rem 0; // Adjust padding
+        }
+        &__item {
+          margin-top: 1rem; // Reduce margin top
+        }
+      }
+
+      .mobile-dropdown-menu {
+        margin: 0.4rem; // Smaller margin
+        .mobile-dropdown-item {
+          font-size: 0.9rem; // Smaller font for dropdown items
+          padding: 0.6rem 0.8rem; // Adjust padding
+        }
       }
     }
   }
