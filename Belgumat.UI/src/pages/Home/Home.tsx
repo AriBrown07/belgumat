@@ -7,7 +7,7 @@ import { Universality } from './components/Universality';
 import { Benefits } from './components/Benefits';
 import { Advantages } from './components/Advantages';
 import EconomicEffect from './components/EconomicEffect';
-import Footer from './components/Footer';
+import { Footer } from './components/Footer';
 
 const Home: React.FC = () => {
     return (
