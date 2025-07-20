@@ -325,7 +325,7 @@ const Contact: React.FC = () => {
           {/* Блок контактов и чатбот */}
           <div className="contact-info">
             <div className="office-card">
-              <h3>Контактная информация</h3>
+              <h3>  Головной офис</h3>
               <div className="contact-item">
                 <i className="icon-phone"></i>
                 <span>+375 44 735-54-11</span>

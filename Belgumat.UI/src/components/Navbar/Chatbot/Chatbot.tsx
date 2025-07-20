@@ -92,7 +92,9 @@ const Chatbot: React.FC = () => {
     <Box className="chatbot-container">
       {!isChatOpen && (
         <Box className="chatbot-toggle-button" onClick={() => setIsChatOpen(true)}>
-          <Avatar className="chatbot-avatar-icon">🤖</Avatar>
+          <Avatar className="chatbot-avatar-icon">
+            <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          </Avatar>
           <Typography variant="body2">Здравствуйте! Нажмите, чтобы начать общение</Typography>
         </Box>
       )}
@@ -102,7 +104,9 @@ const Chatbot: React.FC = () => {
           {/* Header */}
           <Box className="chat-header">
             <Box className="chat-header-info">
-              <Avatar className="chatbot-avatar-icon">🤖</Avatar>
+              <Avatar className="chatbot-avatar-icon">
+                <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+              </Avatar>
               <Typography variant="h6">Чат с Грунтиком</Typography>
             </Box>
             <Box>
@@ -124,7 +128,9 @@ const Chatbot: React.FC = () => {
                   className={`message-item message-item--${msg.sender}`}
                 >
                   {msg.sender === 'bot' && (
-                    <Avatar className="chatbot-avatar-icon chatbot-avatar-icon--left">🤖</Avatar>
+                    <Avatar className="chatbot-avatar-icon chatbot-avatar-icon--left">
+                      <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    </Avatar>
                   )}
                   <Paper className={`message-bubble message-bubble--${msg.sender}`}>
                     <ReactMarkdown>{msg.text}</ReactMarkdown>
