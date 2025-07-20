@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Contact.scss';
-import { Chatbot } from '../Home/components/Chatbot';
+import { Chatbot } from '../../components/Navbar/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
 
 // Инициализация emailjs
@@ -28,6 +28,7 @@ const Contact: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<null | 'success' | 'error'>(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
 
   // Валидация телефона
   const validatePhone = (phone: string): boolean => {
@@ -73,6 +74,17 @@ const Contact: React.FC = () => {
       }
     }
   }, [formData.email, emailTouched]);
+
+  // Показываем уведомление при изменении submitStatus
+  useEffect(() => {
+    if (submitStatus) {
+      setShowNotification(true);
+      const timer = setTimeout(() => {
+        setShowNotification(false);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [submitStatus]);
 
   // Валидация формы перед отправкой
   const validateForm = (): boolean => {
@@ -187,6 +199,11 @@ const Contact: React.FC = () => {
     }
   };
 
+  // Закрытие уведомления
+  const closeNotification = () => {
+    setShowNotification(false);
+  };
+
   return (
     <div className="contact-page">
       <div className="contact-container">
@@ -194,17 +211,6 @@ const Contact: React.FC = () => {
 
         <div className="contact-grid">
           <div className="contact-form">
-            {submitStatus === 'success' && (
-              <div className="alert alert-success">
-                Спасибо! Ваше сообщение отправлено.
-              </div>
-            )}
-            {submitStatus === 'error' && (
-              <div className="alert alert-error">
-                Ошибка при отправке. Попробуйте позже.
-              </div>
-            )}
-
             <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <input
@@ -268,9 +274,9 @@ const Contact: React.FC = () => {
 
               <div className="captcha-group">
                 <div className="captcha-image">
-                  <img 
-                    src="/path-to-captcha-image.png" 
-                    alt="Капча" 
+                  <img
+                    src="/path-to-captcha-image.png"
+                    alt="Капча"
                   />
                 </div>
                 <input
@@ -291,13 +297,35 @@ const Contact: React.FC = () => {
               >
                 {isSubmitting ? 'Отправка...' : 'Отправить сообщение'}
               </button>
+
+              {/* Всплывающее уведомление */}
+              {showNotification && (
+                <div className="notification-container">
+                  <div className={`notification ${submitStatus}`}>
+                    <button
+                      className="close-btn"
+                      onClick={closeNotification}
+                      aria-label="Закрыть уведомление"
+                    >
+                      &times;
+                    </button>
+                    <div className="notification-content">
+                      {submitStatus === 'success' ? (
+                        <p>Ваше сообщение успешно отправлено!</p>
+                      ) : (
+                        <p>Ошибка при отправке. Пожалуйста, попробуйте позже.</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
             </form>
           </div>
 
           {/* Блок контактов и чатбот */}
           <div className="contact-info">
             <div className="office-card">
-              <h3>Контактная информация</h3>
+              <h3>  Головной офис</h3>
               <div className="contact-item">
                 <i className="icon-phone"></i>
                 <span>+375 44 735-54-11</span>
@@ -317,9 +345,7 @@ const Contact: React.FC = () => {
 
             <div className="chatbot-wrapper">
               <div className="chatbot-header">
-                <div className="chatbot-container">
-                  <Chatbot />
-                </div>
+                <Chatbot />
                 <img
                   src="Bot.png"
                   alt="Грунтник"

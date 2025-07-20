@@ -1,0 +1,267 @@
+// Переменные для цветов
+$primary-color: #647e5fff;
+$secondary-color: #7da176ff;
+$user-avatar-color: #418143ff;
+$background-color: #e8f5e8ff;
+$white-color: #fff;
+$text-color: #000;
+$border-color: #ccc;
+
+// Миксины для медиазапросов
+@mixin mobile {
+  @media (max-width: 599px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 600px) and (max-width: 959px) {
+    @content;
+  }
+}
+
+.chatbot-container {
+  position: fixed;
+  bottom: 18rem; // Можете настроить это значение, чтобы поднять выше
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+  z-index: 1000;
+
+  @include mobile {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  @include tablet {
+    bottom: 2rem;
+    left: 2rem;
+    width: 400px;
+  }
+}
+
+.chatbot-toggle-button {
+  cursor: pointer;
+  padding: 10px;
+  background-color: $primary-color;
+  color: $white-color;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: darken($primary-color, 5%);
+  }
+
+  .chatbot-avatar-icon {
+    background-color: $secondary-color;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  @include mobile {
+    border-radius: 8px 8px 0 0;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    padding: 15px;
+    justify-content: center;
+    box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  background-color: $white-color;
+
+  @include mobile {
+    height: 100%;
+    width: 100%;
+    border-radius: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+}
+
+.chat-header {
+  background-color: $primary-color;
+  color: $white-color;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chatbot-avatar-icon {
+    background-color: $secondary-color;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .header-icon-button {
+    color: $white-color;
+    margin-right: 8px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  @include mobile {
+    padding: 15px;
+  }
+}
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: $background-color;
+}
+
+.message-list {
+  padding: 0;
+}
+
+.message-item {
+  padding: 4px 8px;
+  display: flex;
+  align-items: flex-start; // Выравниваем элементы по верху строки
+  
+  &--user {
+    justify-content: flex-end; // Сообщения пользователя выравниваем справа
+    .user-avatar-icon {
+      order: 2; // Перемещаем аватар пользователя в конец
+    }
+    .message-bubble {
+      order: 1; // Перемещаем пузырь сообщения пользователя в начало
+      margin-left: auto; // Отправляем пузырь сообщения пользователя вправо
+    }
+  }
+
+  &--bot {
+    justify-content: flex-start; // Сообщения бота выравниваем слева
+    .chatbot-avatar-icon {
+      order: 1; // Аватар бота остаётся в начале
+    }
+    .message-bubble {
+      order: 2; // Пузырь сообщения бота остаётся после аватара
+      margin-right: auto; // Отправляем пузырь сообщения бота влево
+    }
+  }
+}
+
+.chatbot-avatar-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+ 
+  &--left {
+    background-color: $primary-color;
+    margin-right: 8px; // Отступ справа от аватара бота
+  
+  }
+}
+
+.user-avatar-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  background-color: $user-avatar-color;
+
+
+  &--right {
+    margin-left: 8px; 
+    // Отступ слева от аватара пользователя
+  }
+}
+
+.message-bubble {
+  padding: 5px 12px;
+  max-width: 80%;
+  word-break: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &--user {
+    background-color: $secondary-color;
+    color: $white-color;
+    border-radius: 30px 30px 0 30px; // Скругление для сообщений пользователя
+  }
+
+  &--bot {
+    background-color: $white-color;
+    color: $text-color;
+    border-radius: 18px 18px 18px 0; // Скругление для сообщений бота
+  }
+
+  @include mobile {
+    max-width: 85%;
+  }
+}
+
+.chat-input-area {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background-color: $white-color;
+  border-top: 1px solid $border-color;
+}
+
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+
+  .message-input {
+    .MuiInputBase-root {
+      border-radius: 20px;
+      background-color: #f5f5f5;
+    }
+    .MuiOutlinedInput-notchedOutline {
+        border-color: $border-color !important;
+    }
+    &:hover .MuiOutlinedInput-notchedOutline {
+      border-color: darken($border-color, 10%) !important;
+    }
+    &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-color: $border-color !important;
+    }
+  }
+
+  .send-button {
+    margin-left: 10px;
+    background-color: $primary-color;
+    color: $white-color;
+    border-radius: 50%;
+
+    &:hover {
+      background-color: darken($primary-color, 5%);
+    }
+
+    &:disabled {
+      background-color: $border-color;
+      color: $white-color;
+    }
+  }
+}
