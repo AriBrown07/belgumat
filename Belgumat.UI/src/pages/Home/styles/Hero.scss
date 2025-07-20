@@ -1,14 +1,14 @@
-@import './variables.scss';
-@import './mixins.scss';
-
 .hero {
   position: relative;
   background-size: cover;
   background-position: center;
-  min-height: 51rem;
-  @include flex-center;
+  min-height: 40rem;
   background-image: url(../../../assets/Home/background1.png);
-
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
   &::before {
     content: '';
     position: absolute;
@@ -16,49 +16,109 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
+    backdrop-filter: blur(3px);
+    background: #00000059;
   }
 
   .container {
-    @include container;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &__content {
-    max-width: 50rem;
-    background-color: rgba(255, 255, 255, 0.65); // Adjusted transparency
-    backdrop-filter: blur(4px);
-    border-radius: $border-radius-lg;
-    padding: 4.4rem;
-    box-shadow: $shadow-xl;
-  }
-
-  &__subtitle {
+    background: rgba(255, 255, 255, 0.863);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 7rem 8rem;
     text-align: center;
-    font-size: 1.2rem;
-    color: $gray-600;
-    margin-top: 0rem;
-  }
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-width: 800px;
+    margin: 0 auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  &__title {
-    text-align: center;
-    font-size: 2.6rem;
-    font-weight: bold;
-    color: $gray-800;
-    margin-bottom: 1rem;
-
-    @include mobile {
-      font-size: 1.75rem;
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
     }
   }
 
-  &__description {
-    text-align: center;
-    color: $gray-700;
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-    padding-top: 1rem;
+  &__subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
   }
-  
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  &__description {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    &__content {
+      padding: 90px 30px;
+      margin: 20px;
+      border-radius: 20px;
+    }
+
+    &__title {
+      font-size: 40px;
+      margin-bottom: 25px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    &__description {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__content {
+      padding: 80px 20px;
+      margin: 15px;
+    }
+
+    &__title {
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    &__description {
+      font-size: 17px;
+      line-height: 1.5;
+    }
+  }
 }
