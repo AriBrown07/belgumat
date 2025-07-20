@@ -17,13 +17,17 @@ import { Grape } from "../pages/Application/Grape/Grape"
 import { Melons } from "../pages/Application/Melons/Melons"
 import { Strawberries } from "../pages/Application/Strawberries/Strawberries"
 import { Berries } from "../pages/Application/Berries/Berries"
+import { CertificatesGallery } from '../pages/Certificates/CertificatesGallery';
 
 export const AppRoutes: React.FC = () => {
   return (
     <Routes>
      
       <Route path="/" element={<Home />} />
+      <Route path="/certificates" element={<CertificatesGallery />} />
       <Route path='/contacts' element={<Contact />} />
+
+
       <Route path="/cereals" element={<Grain />} />
       <Route path="/potatoes" element={<Potatoes />} />
       <Route path="/legumes" element={<Legumes />} />
