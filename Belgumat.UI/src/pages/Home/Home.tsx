@@ -18,7 +18,6 @@ const Home: React.FC = () => {
             <Uniqueness />
             <Universality />
             <Benefits />
-            <div className='bordHome'></div>
             <Advantages />
             <EconomicEffect />
             <Footer />

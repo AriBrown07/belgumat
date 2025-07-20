@@ -5,12 +5,7 @@ const Universality: React.FC = () => {
   return (
     <section className="universality">
       <div className="container">
-        <div className="universality__decorative-left">
-          <img src="/image 12.png" alt="Хлопок" />
-        </div>
-        <div className="universality__decorative-right">
-          <img src="/image 14.png" alt="Пшеница" />
-        </div>
+        
         
         <div className="universality__content">
           <h2 className="universality__title">
@@ -59,6 +54,7 @@ const Universality: React.FC = () => {
         </div>
         
         <div className="universality__fruits">
+          <img src="/image 7.png" alt="Фрукт 0" className="universality__fruit" />
           <img src="/image 5.png" alt="Фрукт 1" className="universality__fruit" />
           <img src="/image 6.png" alt="Фрукт 2" className="universality__fruit" />
           <img src="/image 9.png" alt="Фрукт 3" className="universality__fruit" />
