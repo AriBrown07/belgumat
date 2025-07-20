@@ -1,7 +1,8 @@
 import React from 'react';
 import { DollarSign, TrendingUp, Calculator } from 'lucide-react';
+import '../styles/EconomicEffect.scss';
 
-export default function EconomicEffect() {
+const EconomicEffect: React.FC = () => {
   return (
     <section className="economic-effect">
       <div className="container">
@@ -23,13 +24,13 @@ export default function EconomicEffect() {
                   Увеличение прибыли
                 </h3>
                 <p className="description">
-                  Использование гуминового удобрения Гумат калия «ФК» дает 
+                  Использование гуминового удобрения Гумат калия «ФК» дает
                   положительный экономический эффект за счет:
                 </p>
                 <ul className="list">
                   <li>
                     <span className="checkmark">✓</span>
-                    Увеличения урожайности на 15-30%
+                    Увеличения урожайности на 15-40%
                   </li>
                   <li>
                     <span className="checkmark">✓</span>
@@ -49,16 +50,15 @@ export default function EconomicEffect() {
                 </h3>
                 <div className="economic-effect__calculation">
                   <div className="value">
-                    3-5 руб.
+                    30-40 коп.
                   </div>
                   <div className="label">
                     прибыль с каждого рубля вложений
                   </div>
                 </div>
                 <p className="economic-effect__note">
-                  Окупаемость инвестиций составляет 300-500% 
-                  при правильном применении удобрения согласно 
-                  рекомендациям специалистов.
+                  Окупаемость инвестиций в среднем составляет 30-40%
+                  при правильном применении удобрения
                 </p>
               </div>
             </div>
@@ -68,3 +68,5 @@ export default function EconomicEffect() {
     </section>
   );
 }
+
+export { EconomicEffect };

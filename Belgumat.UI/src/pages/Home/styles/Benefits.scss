@@ -59,17 +59,19 @@ $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.
 
 .advantages-container {
   padding: 0;
-  @include container;
+  background-image: url('../../../assets/Home/background4.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  
 }
 
 .advantages-background {
   position: relative;
   height: 700px;
-  background-image: url('https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
+  width: 100%;
+  
 
   &::before {
     content: '';
@@ -78,7 +80,6 @@ $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
     z-index: 1;
   }
 
@@ -98,8 +99,8 @@ $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  max-width: 350px;
-  min-width: 280px;
+  max-width: 400px;
+  min-width: 500px;
   box-shadow: $shadow-lg;
   z-index: 2;
   transition: all 0.3s ease;
