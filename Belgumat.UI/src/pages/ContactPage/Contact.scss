@@ -7,7 +7,7 @@
   .contact-container {
     max-width: 1200px;
     margin: 0 auto;
-    
+
     .page-title {
       font-size: 2.5rem;
       color: #2d3e2d;
@@ -26,7 +26,8 @@
         .form-group {
           margin-bottom: 20px;
 
-          input, textarea {
+          input,
+          textarea {
             width: 100%;
             padding: 15px 20px;
             border: 2px solid #a8b8a8;
@@ -44,12 +45,23 @@
             &::placeholder {
               color: #999;
             }
+
+            &.error {
+              border-color: #dc6565 !important;
+            }
           }
 
           textarea {
             resize: vertical;
             min-height: 120px;
             font-family: inherit;
+          }
+
+          .error-message {
+            color: #d65858;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            display: block;
           }
         }
 
@@ -58,7 +70,7 @@
 
           .captcha-image {
             margin-bottom: 10px;
-            
+
             img {
               width: 120px;
               height: 50px;
@@ -85,6 +97,22 @@
           }
         }
 
+        .alert {
+          padding: 1rem;
+          margin-bottom: 1.5rem;
+          border-radius: 4px;
+
+          &.alert-success {
+            background-color: #d4edda;
+            color: #155724;
+          }
+
+          &.alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+          }
+        }
+
         .submit-btn {
           background: #6b8e6b;
           color: white;
@@ -96,12 +124,17 @@
           cursor: pointer;
           transition: background-color 0.3s ease;
 
-          &:hover {
+          &:hover:not(:disabled) {
             background: #5a7a5a;
           }
 
-          &:active {
+          &:active:not(:disabled) {
             transform: translateY(1px);
+          }
+
+          &:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
           }
         }
       }
@@ -137,23 +170,25 @@
         }
 
         .chatbot-wrapper {
-        
           padding: 30px;
           border-radius: 20px;
-          margin-top: 30px;
+          display: flex;
           backdrop-filter: blur(10px);
+          margin-top: 6rem;
+
+
 
           .chatbot-header {
             display: flex;
             align-items: center;
             gap: 15px;
-            
 
             .bot-avatar {
               width: auto;
               height: 15rem;
-              
             }
+
+          
 
             .bot-intro {
               h4 {
@@ -190,8 +225,8 @@
           }
 
           .chatbot-container {
-            margin-top: 20rem;
-            
+            margin-top: 0rem;
+
             .MuiBox-root {
               .MuiPaper-root {
                 background-color: #76986f;
@@ -203,6 +238,101 @@
         }
       }
     }
+  }
+}
+
+
+.notification-container {
+  position: fixed;
+  bottom: 30px;
+  left: 110px;
+  z-index: 1000;
+  max-width: 380px;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    max-width: none;
+  }
+}
+
+.notification {
+  position: relative;
+  padding: 20px 60px 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: 100%;
+  animation: slideIn 0.4s ease-out;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #333333;
+
+  &.success {
+    border-left: 4px solid #4CAF50;
+
+    .close-btn {
+      color: #666;
+
+      &:hover {
+        color: #333;
+      }
+    }
+  }
+
+  &.error {
+    border-left: 4px solid #fa746b;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s ease;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      color: #666;
+    }
+  }
+
+  .notification-content {
+    flex-grow: 1;
+
+    p {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
 
@@ -222,6 +352,7 @@
         gap: 30px;
 
         .contact-info {
+
           .office-card,
           .chatbot-wrapper {
             padding: 20px;
@@ -232,6 +363,21 @@
           }
         }
       }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .notification {
+    padding: 16px 50px 16px 20px;
+
+    .notification-content p {
+      font-size: 15px;
+    }
+
+    .close-btn {
+      right: 15px;
+      font-size: 20px;
     }
   }
 }
@@ -247,6 +393,7 @@
 
       .contact-grid {
         .contact-info {
+
           .office-card,
           .chatbot-wrapper {
             padding: 15px;
@@ -255,35 +402,4 @@
       }
     }
   }
-  .error {
-  border-color: #ff4444 !important;
-}
-
-.error-message {
-  color: #ff4444;
-  font-size: 0.8rem;
-  margin-top: 0.2rem;
-  display: block;
-}
-
-.alert {
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  border-radius: 4px;
-
-  &.alert-success {
-    background-color: #d4edda;
-    color: #155724;
-  }
-
-  &.alert-error {
-    background-color: #f8d7da;
-    color: #721c24;
-  }
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
 }

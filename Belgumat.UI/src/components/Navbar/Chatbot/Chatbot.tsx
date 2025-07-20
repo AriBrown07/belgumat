@@ -14,6 +14,7 @@ import SendIcon from '@mui/icons-material/Send';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ReactMarkdown from 'react-markdown';
+import './Chatbot.scss'; // Подключаем SCSS файл
 
 interface Message {
   text: string;
@@ -53,7 +54,7 @@ const Chatbot: React.FC = () => {
       });
 
       const data = await res.json();
-      return data.choices?.[0]?.message?.content?.trim() || 'Извините, я не смог сгенерировать ответ.';
+      return data.choices?.[0]?.message?.content?.trim() || 'Извините, я не смог сгенестрировать ответ.';
     } catch (err) {
       console.error('Ошибка:', err);
       return 'Ошибка соединения с нейросетью.';
@@ -88,108 +89,54 @@ const Chatbot: React.FC = () => {
   }, [messages]);
 
   return (
-    <Box sx={{
-      position: 'fixed',
-      bottom: '20rem',
-      left: '1rem',
-      display: 'flex',
-      flexDirection: 'column',
-      width: '350px',
-      zIndex: 1000
-    }}>
+    <Box className="chatbot-container">
       {!isChatOpen && (
-        <Box
-          sx={{
-            cursor: 'pointer',
-            padding: '10px',
-            backgroundColor: '#1976d2',
-            color: 'white',
-            borderRadius: '8px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            boxShadow: 3,
-            '&:hover': { backgroundColor: '#1565c0' }
-          }}
-          onClick={() => setIsChatOpen(true)}
-        >
-          <Avatar sx={{ bgcolor: '#1976d2', width: 32, height: 32, fontSize: '14px' }}>🤖</Avatar>
-          <Typography variant="body2">Привет! Нажмите, чтобы начать общение</Typography>
+        <Box className="chatbot-toggle-button" onClick={() => setIsChatOpen(true)}>
+          <Avatar className="chatbot-avatar-icon">🤖</Avatar>
+          <Typography variant="body2">Здравствуйте! Нажмите, чтобы начать общение</Typography>
         </Box>
       )}
 
       <Collapse in={isChatOpen}>
-        <Box sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          height: '500px',
-          border: '1px solid #ccc',
-          borderRadius: '8px',
-          overflow: 'hidden',
-          boxShadow: 3,
-          backgroundColor: '#fff'
-        }}>
+        <Box className="chat-window">
           {/* Header */}
-          <Box sx={{
-            backgroundColor: '#1976d2',
-            color: 'white',
-            padding: '10px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Avatar sx={{ bgcolor: '#1976d2', width: 32, height: 32, fontSize: '14px' }}>🤖</Avatar>
-              <Typography variant="h6">Чат GPT</Typography>
+          <Box className="chat-header">
+            <Box className="chat-header-info">
+              <Avatar className="chatbot-avatar-icon">🤖</Avatar>
+              <Typography variant="h6">Чат с Грунтиком</Typography>
             </Box>
             <Box>
-              <IconButton onClick={clearChat} title="Очистить чат" size="small" sx={{ color: 'white', mr: 1 }}>
+              <IconButton onClick={clearChat} title="Очистить чат" size="small" className="header-icon-button">
                 <DeleteIcon fontSize="small" />
               </IconButton>
-              <IconButton onClick={() => setIsChatOpen(false)} title="Закрыть" size="small" sx={{ color: 'white' }}>
+              <IconButton onClick={() => setIsChatOpen(false)} title="Закрыть" size="small" className="header-icon-button">
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Box>
           </Box>
 
           {/* Chat Body */}
-          <Box sx={{
-            flex: 1,
-            overflowY: 'auto',
-            padding: '10px',
-            backgroundColor: '#f9f9f9'
-          }}>
-            <List>
+          <Box className="chat-body">
+            <List className="message-list">
               {messages.map((msg, i) => (
                 <ListItem
                   key={i}
-                  sx={{
-                    justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start',
-                    alignItems: 'flex-start',
-                    padding: '4px 8px'
-                  }}
+                  className={`message-item message-item--${msg.sender}`}
                 >
                   {msg.sender === 'bot' && (
-                    <Avatar sx={{ bgcolor: '#1976d2', mr: 1, width: 32, height: 32, fontSize: '14px' }}>🤖</Avatar>
+                    <Avatar className="chatbot-avatar-icon chatbot-avatar-icon--left">🤖</Avatar>
                   )}
-                  <Paper sx={{
-                    padding: '8px 12px',
-                    backgroundColor: msg.sender === 'user' ? '#1976d2' : '#fff',
-                    color: msg.sender === 'user' ? '#fff' : '#000',
-                    borderRadius: msg.sender === 'user' ? '18px 18px 0 18px' : '18px 18px 18px 0',
-                    maxWidth: '70%',
-                    wordBreak: 'break-word'
-                  }}>
+                  <Paper className={`message-bubble message-bubble--${msg.sender}`}>
                     <ReactMarkdown>{msg.text}</ReactMarkdown>
                   </Paper>
                   {msg.sender === 'user' && (
-                    <Avatar sx={{ bgcolor: '#4caf50', ml: 1, width: 32, height: 32, fontSize: '14px' }}>🧑</Avatar>
+                    <Avatar className="user-avatar-icon user-avatar-icon--right">🧑</Avatar>
                   )}
                 </ListItem>
               ))}
               {isTyping && (
-                <ListItem sx={{ justifyContent: 'flex-start' }}>
-                  <Typography variant="body2" color="textSecondary">Бот печатает...</Typography>
+                <ListItem className="message-item message-item--bot">
+                  <Typography variant="body2" color="textSecondary">Грунтик печатает...</Typography>
                 </ListItem>
               )}
               <div ref={messagesEndRef} />
@@ -197,14 +144,8 @@ const Chatbot: React.FC = () => {
           </Box>
 
           {/* Input Area */}
-          <Box sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            padding: '10px',
-            backgroundColor: '#fff',
-            borderTop: '1px solid #ccc'
-          }}>
-            <Box sx={{ display: 'flex' }}>
+          <Box className="chat-input-area">
+            <Box className="chat-input-wrapper">
               <TextField
                 fullWidth
                 value={input}
@@ -212,11 +153,12 @@ const Chatbot: React.FC = () => {
                 placeholder="Напишите сообщение..."
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                 size="small"
+                className="message-input"
               />
               <IconButton
                 color="primary"
                 onClick={handleSend}
-                sx={{ marginLeft: '10px' }}
+                className="send-button"
                 disabled={!input.trim()}
               >
                 <SendIcon />
