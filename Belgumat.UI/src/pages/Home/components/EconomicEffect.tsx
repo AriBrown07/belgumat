@@ -1,5 +1,5 @@
 import React from 'react';
-import { DollarSign, TrendingUp, Calculator } from 'lucide-react';
+import { TrendingUp, Calculator } from 'lucide-react';
 import '../styles/EconomicEffect.scss';
 
 const EconomicEffect: React.FC = () => {
@@ -9,7 +9,7 @@ const EconomicEffect: React.FC = () => {
         <div className="economic-effect__content">
           <div className="economic-effect__header">
             <div className="icon">
-              <DollarSign />
+              <img src='gif1.gif' />
             </div>
             <h2 className="title">
               Экономический эффект
