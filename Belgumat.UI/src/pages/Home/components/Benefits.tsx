@@ -7,47 +7,47 @@ const Benefits: React.FC = () => {
     {
       icon: Sprout,
       text: "улучшает всхожесть семян, качество рассады и приживаемость черенков",
-      position: { top: '6%', left: '5%' }
+      position: { top: '15%', left: '5%' }
     },
     {
       icon: Shield,
       text: "повышает устойчивость растений к заболеваниям",
-      position: { top: '6%', right: '5%' }
+      position: { top: '15%', right: '5%' }
     },
     {
       icon: HandHeart,
       text: "смягчает стрессы рассады при пересадке",
-      position: { top: '26%', left: '5%' }
+      position: { top: '35%', left: '5%' }
     },
     {
       icon: Zap,
       text: "способствует более полному усвоению растениями минерального питания",
-      position: { top: '26%', right: '5%' }
+      position: { top: '35%', right: '5%' }
     },
     {
       icon: Droplets,
       text: "укрепляет корневую систему",
-      position: { top: '46%', left: '5%' }
+      position: { top: '55%', left: '5%' }
     },
     {
       icon: Leaf,
       text: "повышает засухо- и морозоустойчивость растений",
-      position: { top: '46%', right: '5%' }
+      position: { top: '55%', right: '5%' }
     },
     {
       icon: TrendingUp,
       text: "повышает урожайность на 15-40%",
-      position: { top: '66%', left: '5%' }
+      position: { top: '75%', left: '5%' }
     },
     {
       icon: Apple,
       text: "понижает содержание пестицидов в плодах",
-      position: { top: '66%', right: '5%' }
+      position: { top: '75%', right: '5%' }
     },
     {
       icon: Bug,
       text: "стимулирует иммунную систему растений",
-      position: { bottom: '5%', left: '50%', transform: 'translateX(-50%)' }
+      position: { bottom: '10%', left: '50%', transform: 'translateX(-50%)' }
     }
   ];
 

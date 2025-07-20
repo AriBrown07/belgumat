@@ -27,10 +27,13 @@ code {
   font-style: normal;
   font-display: swap; // Для оптимизации загрузки
 }
-
-
-.bordHome {
-  min-height: 1rem;
-  border-top: 1px solid #f59e0b;
-  border-bottom: 1px solid #f59e0b;
+@font-face {
+  font-family: 'Arial';
+  src: url('./fonts/arialbd.ttf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; // Для оптимизации загрузки
 }
+
+@import './pages/Home/styles/Advantages.scss';
+@import './pages/Home/styles/EconomicEffect.scss';

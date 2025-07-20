@@ -1,8 +1,8 @@
 import React from 'react';
-import { Star, Users, Award, ShieldPlus } from 'lucide-react';
-import '../styles/Advantages.scss';
+import { Star, Users, Award, Truck } from 'lucide-react';
 
-const Advantages: React.FC = () => {
+
+  const Advantages: React.FC = () => {
   const advantages = [
     {
       icon: <Star />,
@@ -12,17 +12,17 @@ const Advantages: React.FC = () => {
     {
       icon: <Users />,
       title: "Увеличивает урожайность",
-      description: "Научно доказанное увеличение урожайности на 15-40% без вреда для экосистемы"
+      description: "Научно доказанное увеличение урожайности на 15-30% при правильном применении"
     },
     {
       icon: <Award />,
-      title: "Сочетание с другими удобрениями",
-      description: "Легко совмещается с обычными агротехническими приёмами"
+      title: "Создание при температуре не менее 60°C",
+      description: "Специальная технология производства гарантирует высокое качество продукта"
     },
     {
-      icon: <ShieldPlus />,
-      title: "Придает растению силу",
-      description: "Укрепляет корневую систему, ускоряет рост и обмен веществ, усиление фотосинтеза и увеличение биомассы"
+      icon: <Truck />,
+      title: "Быстрая доставка по России",
+      description: "Оперативная доставка удобрений в любую точку страны собственным транспортом"
     }
   ];
 
@@ -34,7 +34,7 @@ const Advantages: React.FC = () => {
             Наши преимущества ⭐
           </h2>
           <p className="advantages__description">
-            Почему выбирают нашу продукцию тысячи сельхозпроизводителей по всему миру
+            Почему выбирают нашу продукцию тысячи сельхозпроизводителей по всей России
           </p>
         </div>
 
@@ -57,5 +57,4 @@ const Advantages: React.FC = () => {
     </section>
   );
 };
-
 export { Advantages };

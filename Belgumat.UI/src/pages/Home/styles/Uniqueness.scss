@@ -51,10 +51,10 @@
 
 /* Uniqueness section */
 .uniqueness-section {
-  background: linear-gradient(to top, #d6dda8, #d3f5b7, #e4fae6);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: url(../assets/Home/background2.png);
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat; 
   background-attachment: fixed;
   color: white;
 }
@@ -87,7 +87,7 @@
 }
 
 .uniqueness-card p {
-  font-size: 1.1rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   margin: 0;
 }
@@ -104,7 +104,7 @@
   position: absolute;
   top: -1rem;
   right: -1rem;
-  background: #fbc438;
+  background:  #fbc438;
   border-radius: 50%;
   padding: 0.75rem;
 }
@@ -138,7 +138,6 @@
   margin-bottom: 1.5rem;
   color: #15803d;
 }
-
 .uniqueness-visual {
   position: relative;
   display: flex;
@@ -148,7 +147,7 @@
 }
 
 .uniqueness-image {
-  width: 21rem;
+  width: 20rem;
   border-radius: 12px;
   transition: transform 0.3s ease;
 
@@ -160,8 +159,8 @@
 .uniqueness-circle {
   /* Ваши существующие стили для круга */
   position: relative;
-  width: 22rem;
-  height: 22rem;
+  width: 21rem;
+  height: 21rem;
   background: linear-gradient(to bottom right, #fbbf24, #059669);
   border-radius: 50%;
   display: flex;
@@ -174,17 +173,13 @@
   .uniqueness-grid {
     flex-direction: column;
   }
-
+  
   .uniqueness-visual {
     flex-direction: row;
     justify-content: center;
     margin-bottom: 2rem;
   }
-
-  .uniqueness-card p {
-    font-size: 1rem;
-  }
-
+  
   .uniqueness-image {
     max-width: 20rem;
   }
@@ -194,13 +189,8 @@
   .uniqueness-visual {
     flex-direction: column;
   }
-
+  
   .uniqueness-image {
-    max-width: 18rem;
-  }
-
-  .uniqueness-circle {
-    width: 19rem;
-    height: 19rem;
+    max-width: 20rem;
   }
 }

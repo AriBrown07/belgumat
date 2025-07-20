@@ -1,12 +1,10 @@
 import React from 'react';
-import logoImage from '../../assets/Home/logo.png';
-import './Footer.scss'
+import logoImage from '../../../assets/Home/logo.png';
+import '../styles/Footer.scss'
 
 const Footer: React.FC = () => {
   return (
-    
     <footer className="footer">
-      
       <div className="footer__container">
         <div className="footer__content">
           <div className="footer__brand">

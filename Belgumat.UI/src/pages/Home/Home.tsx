@@ -6,8 +6,8 @@ import { Uniqueness } from './components/Uniqueness';
 import { Universality } from './components/Universality';
 import { Benefits } from './components/Benefits';
 import { Advantages } from './components/Advantages';
-import { EconomicEffect } from './components/EconomicEffect';
-import { Footer } from '../../components/Footer/Footer';
+import EconomicEffect from './components/EconomicEffect';
+import { Footer } from './components/Footer';
 
 const Home: React.FC = () => {
     return (
@@ -18,7 +18,6 @@ const Home: React.FC = () => {
             <Uniqueness />
             <Universality />
             <Benefits />
-            <div className='bordHome'></div>
             <Advantages />
             <EconomicEffect />
             <Footer />

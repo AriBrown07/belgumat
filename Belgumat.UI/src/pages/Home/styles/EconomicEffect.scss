@@ -1,147 +1,127 @@
+@import './variables.scss';
+@import './mixins.scss';
+
 .economic-effect {
-  padding: 80px 0;
-  background: linear-gradient(to bottom, #ccffc2, #daf3c5);
-  border-bottom: 1px solid #c4dac0;
-  
+  @include section-padding;
+  background: #ffffff;
+
   .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+    @include container;
+    display: flex;
+    justify-content: flex-start; 
   }
 
   &__content {
-    text-align: center;
+    max-width: 64rem;
+    margin: 0; 
+    text-align: left; 
   }
 
   &__header {
-    margin-bottom: 60px;
+    text-align: center; 
+    margin-bottom: 3rem;
 
     .icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 80px;
-      height: 80px;
-      background: #fbbf24;
-      border-radius: 50%;
-      margin-bottom: 30px;
-      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.2);
+      @include flex-center;
+      width: 4rem;
+      height: 4rem;
+      background-color: $yellow-400;
+      border-radius: $border-radius-full;
+      margin: auto; 
 
       svg {
-        width: 40px;
-        height: 40px;
-        color: white;
+        width: 2rem;
+        height: 2rem;
+        color: $white;
       }
     }
 
     .title {
-      font-size: 36px;
-      font-weight: 700;
-      color: #1f2937;
-      margin: 0;
-      line-height: 1.2;
+      font-size: 1.875rem;
+      font-weight: bold;
+      color: $gray-800;
+      margin-bottom: 1rem;
     }
   }
 
+
   &__card {
-    background: linear-gradient(to bottom, #f4fff1, #e7fdd4);
-    border-radius: 16px;
-    padding: 60px 40px;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
-    max-width: 1000px;
-    margin: 0 auto;
+    @include card;
+    box-shadow: $shadow-lg;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
+    gap: 2rem;
 
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-      gap: 50px;
+    @include desktop {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
   &__section {
-    text-align: left;
-
     .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $gray-800;
+      margin-bottom: 1rem;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 24px;
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 20px;
 
       svg {
-        width: 24px;
-        height: 24px;
-        color: #6b7280;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-right: 0.5rem;
       }
     }
 
     .description {
-      font-size: 16px;
-      color: #6b7280;
-      line-height: 1.6;
-      margin-bottom: 25px;
+      color: $gray-700;
+      margin-bottom: 0.5rem;
     }
 
     .list {
       list-style: none;
       padding: 0;
-      margin: 0;
 
       li {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 16px;
-        font-size: 16px;
-        color: #374151;
-        line-height: 1.5;
+        color: $gray-700;
+        margin-bottom: 0.5rem;
 
         .checkmark {
-          color: #10b981;
-          font-weight: 600;
-          font-size: 18px;
-          margin-top: 1px;
-          flex-shrink: 0;
+          color: $primary-green-dark;
+          margin-right: 0.5rem;
+          font-weight: bold;
         }
       }
     }
   }
 
   &__calculation {
-    background: #f0fdf4;
-    border: 2px solid #bbf7d0;
-    border-radius: 12px;
-    padding: 30px;
+    background-color: $gray-50;
+    border-radius: $border-radius-lg;
+    padding: 1rem;
+    margin-bottom: 1rem;
     text-align: center;
-    margin-bottom: 25px;
 
     .value {
-      font-size: 36px;
-      font-weight: 700;
-      color: #10b981;
-      margin-bottom: 8px;
-      line-height: 1;
+      font-size: 1.875rem;
+      font-weight: bold;
+      color: $primary-green-dark;
+      margin-bottom: 0.5rem;
     }
 
     .label {
-      font-size: 16px;
-      color: #6b7280;
-      font-weight: 500;
+      font-size: 0.875rem;
+      color: $gray-600;
     }
   }
 
   &__note {
-    font-size: 14px;
-    color: #6b7280;
-    line-height: 1.6;
-    margin: 0;
+    color: $gray-700;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 }
