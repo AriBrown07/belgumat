@@ -1,12 +1,12 @@
 import React from 'react';
 import "./Root-crops.scss"
-import { Navbar } from '../../../components/Navbar/Navbar';
+
   
 
 const Root_crops: React.FC = () => {
   return (
     <>
-      <Navbar />
+     
       <div className="fertilizer-recommendations5">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

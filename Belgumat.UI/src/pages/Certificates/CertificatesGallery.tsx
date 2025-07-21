@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import './CertificatesGallery.scss';
-import { Navbar } from '../../components/Navbar/Navbar';
+
 
 
 
@@ -145,7 +145,6 @@ const CertificatesGallery: React.FC = () => {
   return (
     <>
 
-      <Navbar />
       <div className='certificates-body'>
         <div className="certificates-gallery">
           {/* Header Text Section */}

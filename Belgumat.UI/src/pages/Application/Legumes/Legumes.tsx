@@ -1,12 +1,12 @@
 import React from 'react';
 import "./Legumes.scss"
-import { Navbar } from '../../../components/Navbar/Navbar';
+
   
 
 const Legumes: React.FC = () => {
   return (
     <>
-      <Navbar />
+     
       <div className="fertilizer-recommendations3">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

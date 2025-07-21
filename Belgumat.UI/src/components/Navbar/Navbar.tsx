@@ -3,6 +3,8 @@ import { Search, Phone, Instagram, Music, Globe, Menu, X, ChevronDown, ChevronUp
 import { Link } from 'react-router-dom';
 import "./Navbar.scss"
 import logo from "../../assets/Home/logo.png";
+import { useNavigate } from 'react-router-dom';
+
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -48,6 +50,7 @@ const Navbar: React.FC = () => {
   }, []);
 
   const applicationItems = [
+    { name: "Все культуры", path: "/application" },
     { name: "Зерновые злаковые культуры", path: "/cereals" },
     { name: "Картофель", path: "/potatoes" },
     { name: "Горох, фасоль, чечевица", path: "/legumes" },
@@ -64,6 +67,59 @@ const Navbar: React.FC = () => {
     { name: "Малина, смородина, жимолость, крыжовник", path: "/berries" }
   ];
 
+
+
+  const searchItems = [
+    { name: "Все культуры", path: "/application" },
+    { name: "Зерновые злаковые культуры", path: "/cereals" },
+    { name: "Картофель", path: "/potatoes" },
+    { name: "Горох, фасоль, чечевица", path: "/legumes" },
+    { name: "Свекла столовая", path: "/beet" },
+    { name: "Морковь, редис", path: "/rootcrops" },
+    { name: "Томаты, огурцы", path: "/vegetables" },
+    { name: "Капуста", path: "/cabbage" },
+    { name: "Баклажаны, кабачки, патиссоны", path: "/eggplants" },
+    { name: "Лук, чеснок", path: "/oniongarlic" },
+    { name: "Яблоня, груша, вишня, слива", path: "/fruittrees" },
+    { name: "Виноград", path: "/grape" },
+    { name: "Арбуз, дыня, тыква", path: "/melons" },
+    { name: "Клубника, земляника", path: "/strawberries" },
+    { name: "Малина, смородина, жимолость, крыжовник", path: "/berries" },
+    { name: "Контакты", path: "/contacts" },
+    { name: "Сертификаты", path: "/certificates" },
+    { name: "Документация", path: "/certificates" }, 
+    { name: "Новости", path: "/news" },
+    { name: "О нас", path: "/about" }
+  ];
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<typeof searchItems>([]);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const navigate = useNavigate(); // если используешь react-router-dom v6+
+
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+
+    if (query.trim() === '') {
+      setSearchResults([]);
+    } else {
+      const results = searchItems.filter(item =>
+        item.name.toLowerCase().includes(query.toLowerCase())
+      );
+      setSearchResults(results);
+    }
+  };
+
+  const handleSelectItem = (path: string) => {
+    navigate(path);
+    setSearchQuery('');
+    setSearchResults([]);
+  };
+
+
+
   return (
     <header className="header">
       <div className="header__top">
@@ -77,8 +133,26 @@ const Navbar: React.FC = () => {
               <input
                 type="text"
                 placeholder="Поиск по сайту"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                onFocus={() => setIsSearchFocused(true)}
+                onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)} // нужна задержка, чтобы успеть кликнуть
               />
               <Search className="search-icon" />
+
+              {isSearchFocused && searchResults.length > 0 && (
+                <ul className="search-dropdown">
+                  {searchResults.map((item, index) => (
+                    <li
+                      key={index}
+                      onClick={() => handleSelectItem(item.path)}
+                      className="search-dropdown__item"
+                    >
+                      {item.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <div className="social-icons">
@@ -197,8 +271,29 @@ const Navbar: React.FC = () => {
             <input
               type="text"
               placeholder="Поиск по сайту"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             />
             <Search className="search-icon" />
+
+            {isSearchFocused && searchResults.length > 0 && (
+              <ul className="search-dropdown">
+                {searchResults.map((item, index) => (
+                  <li
+                    key={index}
+                    onClick={() => {
+                      handleSelectItem(item.path);
+                      setIsMobileMenuOpen(false); // Закрыть мобильное меню при выборе
+                    }}
+                    className="search-dropdown__item"
+                  >
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <nav className="mobile-nav">

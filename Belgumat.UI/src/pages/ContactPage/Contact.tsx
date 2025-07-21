@@ -3,8 +3,7 @@ import './Contact.scss';
 import { Chatbot } from '../../components/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
-import { Navbar } from '../../components/Navbar/Navbar';
-import { Footer } from '../../components/Footer/Footer';
+
 import botik from "../../../public/Bot.png"
 
 // Инициализация emailjs
@@ -206,7 +205,6 @@ const Contact: React.FC = () => {
 
   return (
     <>
-      <Navbar />
       <div className="contact-page">
         <div className="contact-container">
           <h1 className="page-title">Свяжитесь с нами</h1>

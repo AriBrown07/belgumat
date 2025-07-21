@@ -121,7 +121,7 @@ const Footer: React.FC = () => {
                   to="/contacts"
                   className="footer__link"
                   onClick={() => window.scrollTo({
-                    top: 5,
+                    top: 0,
                     behavior: 'smooth'
                   })}
                 >
@@ -141,9 +141,18 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
             </ul>
-            <button className="footer__cta-button">
-              ✉️ Написать нам
-            </button>
+            <Link
+              to="/contacts"
+              className="footer__link"
+              onClick={() => window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+              })}
+            >
+              <button className="footer__cta-button">
+                ✉️ Написать нам
+              </button>
+            </Link>
           </div>
         </div>
 

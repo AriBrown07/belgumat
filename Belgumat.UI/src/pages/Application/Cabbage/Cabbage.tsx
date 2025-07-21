@@ -1,11 +1,11 @@
 import React from 'react';
 import "./Cabbage.scss"
-import { Navbar } from '../../../components/Navbar/Navbar';
+
 
 const Cabbage: React.FC = () => {
   return (
     <>
-      <Navbar />
+      
       <div className="fertilizer-recommendations7">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

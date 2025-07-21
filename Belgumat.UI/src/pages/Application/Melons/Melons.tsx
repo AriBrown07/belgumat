@@ -1,12 +1,12 @@
 import React from 'react';
 import "./Melons.scss"
-import { Navbar } from '../../../components/Navbar/Navbar';
+
   
 
 const Melons: React.FC = () => {
   return (
     <>
-      <Navbar />
+     
       <div className="fertilizer-recommendations12">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

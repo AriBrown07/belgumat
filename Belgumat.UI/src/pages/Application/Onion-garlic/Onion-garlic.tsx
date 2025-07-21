@@ -1,12 +1,12 @@
 import React from 'react';
 import "./Onion-garlic.scss"
-import { Navbar } from '../../../components/Navbar/Navbar';
+
   
 
 const Oniongarlic: React.FC = () => {
   return (
     <>
-      <Navbar />
+     
       <div className="fertilizer-recommendations9">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

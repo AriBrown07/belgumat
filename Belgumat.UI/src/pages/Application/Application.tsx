@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { Navbar } from '../../components/Navbar/Navbar';
-import { Footer } from '../../components/Footer/Footer';
+
 
 import { Grain } from './Cereals/Cereals';
 import { Potatoes } from './Potato/Potatoes';
@@ -24,7 +23,7 @@ const Application: React.FC = () => {
 
         <>
         
-            <Navbar />
+           
             <Grain />
             <Potatoes />
             <Legumes />
