@@ -4,6 +4,9 @@ import { Routes, Route } from 'react-router-dom';
 import { Home } from '../pages/Home/Home';
 import { Contact } from '../pages/ContactPage/Contact';
 import { CertificatesGallery } from '../pages/Certificates/CertificatesGallery';
+import NewsPage from '../pages/News/News';
+import AboutUsPage from '../pages/About/About';
+
 
 import { Application } from '../pages/Application/Application';
 import { Grain } from "../pages/Application/Cereals/Cereals"
@@ -30,6 +33,9 @@ export const AppRoutes: React.FC = () => {
       <Route path="/" element={<Home />} />
       <Route path="/certificates" element={<CertificatesGallery />} />
       <Route path='/contacts' element={<Contact />} />
+      <Route path="/news" element={<NewsPage />} />
+      <Route path="/about" element={<AboutUsPage />} />   
+
 
       <Route path='/application' element={<Application />} />
       <Route path="/cereals" element={<Grain />} />

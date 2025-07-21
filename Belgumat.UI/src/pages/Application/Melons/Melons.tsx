@@ -1,7 +1,7 @@
 import React from 'react';
 import "./Melons.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
+  
 
 const Melons: React.FC = () => {
   return (
@@ -64,7 +64,7 @@ const Melons: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
+       
     </>
   );
 };

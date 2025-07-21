@@ -1,7 +1,7 @@
 import React from 'react';
 import "./Onion-garlic.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
+  
 
 const Oniongarlic: React.FC = () => {
   return (
@@ -62,7 +62,7 @@ const Oniongarlic: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
+       
     </>
   );
 };

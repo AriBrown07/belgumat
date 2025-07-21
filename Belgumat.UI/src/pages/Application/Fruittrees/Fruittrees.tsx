@@ -1,7 +1,7 @@
 import React from 'react';
 import "./Fruittrees.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
+  
 
 const Fruittrees: React.FC = () => {
 
@@ -62,7 +62,7 @@ const Fruittrees: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
+       
     </>
   );
 };

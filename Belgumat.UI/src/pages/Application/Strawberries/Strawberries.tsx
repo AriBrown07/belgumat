@@ -1,7 +1,7 @@
 import React from 'react';
 import "./Strawberries.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
+  
 
 const Strawberries: React.FC = () => {
   return (
@@ -39,7 +39,7 @@ const Strawberries: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
+       
     </>
   );
 };

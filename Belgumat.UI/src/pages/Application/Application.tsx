@@ -39,7 +39,7 @@ const Application: React.FC = () => {
             <Melons />
             <Strawberries />
             <Berries />
-            <Footer />
+             
 
         </>
 

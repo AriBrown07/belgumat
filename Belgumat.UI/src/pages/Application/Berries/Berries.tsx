@@ -1,7 +1,6 @@
 import React from 'react';
 import "./Berries.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
 
 const Berries: React.FC = () => {
   return (
@@ -63,7 +62,6 @@ const Berries: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

@@ -1,7 +1,6 @@
 import React from 'react';
 import "./Cabbage.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
 
 const Cabbage: React.FC = () => {
   return (
@@ -62,7 +61,6 @@ const Cabbage: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

@@ -1,7 +1,6 @@
 import React from 'react';
 import './Cereals.scss';
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
 
 const Grain: React.FC = () => {
   return (
@@ -68,7 +67,6 @@ const Grain: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

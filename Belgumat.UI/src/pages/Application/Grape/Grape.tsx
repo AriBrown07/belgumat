@@ -1,7 +1,7 @@
 import React from 'react';
 import "./Grape.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
+  
 
 const Grape: React.FC = () => {
   return (
@@ -60,7 +60,7 @@ const Grape: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
+       
     </>
   );
 };

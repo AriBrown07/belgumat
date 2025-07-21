@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import './CertificatesGallery.scss';
 import { Navbar } from '../../components/Navbar/Navbar';
-import { Footer } from '../../components/Footer/Footer';
+
 
 
 import imgGosReg from './assets/сertificate-of-state-registration-1.png'
@@ -261,7 +261,7 @@ const CertificatesGallery: React.FC = () => {
         
       </div>
       
-      <Footer />
+       
     </>
   );
 };

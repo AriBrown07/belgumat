@@ -1,7 +1,6 @@
 import React from 'react';
 import "./Beet.scss"
 import { Navbar } from '../../../components/Navbar/Navbar';
-import { Footer } from '../../../components/Footer/Footer';
 
 const Beet: React.FC = () => {
   return (
@@ -61,7 +60,6 @@ const Beet: React.FC = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

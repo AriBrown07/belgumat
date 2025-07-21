@@ -19,7 +19,7 @@ const Home: React.FC = () => {
             <Benefits />
             <Advantages />
             <EconomicEffect />
-            <Footer />
+             
             
         </>
 
