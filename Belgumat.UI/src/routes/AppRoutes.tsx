@@ -3,6 +3,9 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Home } from '../pages/Home/Home';
 import { Contact } from '../pages/ContactPage/Contact';
+import { CertificatesGallery } from '../pages/Certificates/CertificatesGallery';
+
+import { Application } from '../pages/Application/Application';
 import { Grain } from "../pages/Application/Cereals/Cereals"
 import { Potatoes } from "../pages/Application/Potato/Potatoes"
 import { Legumes } from "../pages/Application/Legumes/Legumes"
@@ -17,7 +20,8 @@ import { Grape } from "../pages/Application/Grape/Grape"
 import { Melons } from "../pages/Application/Melons/Melons"
 import { Strawberries } from "../pages/Application/Strawberries/Strawberries"
 import { Berries } from "../pages/Application/Berries/Berries"
-import { CertificatesGallery } from '../pages/Certificates/CertificatesGallery';
+
+
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -27,7 +31,7 @@ export const AppRoutes: React.FC = () => {
       <Route path="/certificates" element={<CertificatesGallery />} />
       <Route path='/contacts' element={<Contact />} />
 
-
+      <Route path='/application' element={<Application />} />
       <Route path="/cereals" element={<Grain />} />
       <Route path="/potatoes" element={<Potatoes />} />
       <Route path="/legumes" element={<Legumes />} />
