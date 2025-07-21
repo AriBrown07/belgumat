@@ -76,7 +76,7 @@ const Footer: React.FC = () => {
               </li>
               <li className="footer__item">
                 <Link
-                  to="/"
+                  to="/application"
                   className="footer__link"
                   onClick={() => window.scrollTo({
                     top: 0,
