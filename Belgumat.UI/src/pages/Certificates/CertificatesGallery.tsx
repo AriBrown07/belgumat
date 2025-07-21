@@ -39,7 +39,7 @@ const CertificatesGallery: React.FC = () => {
     {
       id: 2,
       title: "Сертификат результатов испытаний гумата калия 1",
-      imageUrl: imgCertResult1 
+      imageUrl: imgCertResult1
     },
     {
       id: 3,
@@ -51,9 +51,9 @@ const CertificatesGallery: React.FC = () => {
       title: "Сертификат результатов испытаний гумата калия 3",
       imageUrl: imgCertResult3
     }
-];
+  ];
 
-const toxicologyProtocols: Certificate[] = [
+  const toxicologyProtocols: Certificate[] = [
     {
       id: 5,
       title: "Протокол испытаний токсиология 1",
@@ -79,7 +79,7 @@ const toxicologyProtocols: Certificate[] = [
       title: "Протокол испытаний токсиология 5",
       imageUrl: imgToxicProtocol5
     }
-];
+  ];
 
   const allCertificates = [...registrationCertificates, ...testResultsCertificates, ...toxicologyProtocols];
 
@@ -114,7 +114,7 @@ const toxicologyProtocols: Certificate[] = [
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       if (!isModalOpen) return;
-      
+
       if (e.key === 'Escape') {
         closeModal();
       } else if (e.key === 'ArrowRight') {
@@ -135,7 +135,7 @@ const toxicologyProtocols: Certificate[] = [
     } else {
       document.body.style.overflow = 'unset';
     }
-    
+
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -143,115 +143,118 @@ const toxicologyProtocols: Certificate[] = [
 
   return (
     <>
-    <Navbar />
-    <div className="certificates-gallery">
-      {/* Header Text Section */}
-      <div className="certificates-gallery__header">
-        <p>
-          На этой странице представлены все сертификаты и протоколы, подтверждающие, что наша продукция 
-          соответствует требованиям законодательства, прошла необходимые испытания и полностью безопасна для 
-          применения. Мы строго соблюдаем нормы и стандарты, чтобы гарантировать эффективность и надёжность 
-          наших удобрений.
-        </p>
-      </div>
 
-      {/* Registration Certificate Section */}
-      <div className="certificates-gallery__section">
-        <h2 className="certificates-gallery__section-title">Удостоверение о государственной регистрации</h2>
-        <div className="certificates-gallery__single-cert">
-          {registrationCertificates.map((cert) => (
-            <div 
-              key={cert.id}
-              className="certificates-gallery__cert certificates-gallery__cert--vertical"
-              onClick={() => openModal(cert.id)}
-            >
-              <img src={cert.imageUrl} alt={cert.title} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <Navbar />
+      <div className='certificates-body'>
+        <div className="certificates-gallery">
+          {/* Header Text Section */}
+          <div className="certificates-gallery__header">
+            <p>
+              На этой странице представлены все сертификаты и протоколы, подтверждающие, что наша продукция
+              соответствует требованиям законодательства, прошла необходимые испытания и полностью безопасна для
+              применения. Мы строго соблюдаем нормы и стандарты, чтобы гарантировать эффективность и надёжность
+              наших удобрений.
+            </p>
+          </div>
 
-      {/* Test Results Section */}
-      <div className="certificates-gallery__section">
-        <h2 className="certificates-gallery__section-title">Сертификат результатов испытаний гумата калия</h2>
-        <div className="certificates-gallery__grid certificates-gallery__grid--three">
-          {testResultsCertificates.map((cert) => (
-            <div 
-              key={cert.id}
-              className="certificates-gallery__cert"
-              onClick={() => openModal(cert.id)}
-            >
-              <img src={cert.imageUrl} alt={cert.title} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Toxicology Protocols Section */}
-      <div className="certificates-gallery__section">
-        <h2 className="certificates-gallery__section-title">Протокол испытаний токсиология</h2>
-        <div className="certificates-gallery__grid certificates-gallery__grid--five">
-          {toxicologyProtocols.map((cert) => (
-            <div 
-              key={cert.id}
-              className="certificates-gallery__cert"
-              onClick={() => openModal(cert.id)}
-            >
-              <img src={cert.imageUrl} alt={cert.title} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Modal */}
-      {isModalOpen && selectedImageIndex !== null && (
-        <div className="certificates-modal" onClick={closeModal}>
-          <div className="certificates-modal__overlay" />
-          
-          <div className="certificates-modal__content" onClick={(e) => e.stopPropagation()}>
-            <button 
-              className="certificates-modal__close"
-              onClick={closeModal}
-              aria-label="Закрыть"
-            >
-              <X size={24} />
-            </button>
-
-            <button 
-              className="certificates-modal__nav certificates-modal__nav--prev"
-              onClick={navigateToPrevious}
-              aria-label="Предыдущий"
-            >
-              <ChevronLeft size={32} />
-            </button>
-
-            <div className="certificates-modal__image-container">
-              <img 
-                src={allCertificates[selectedImageIndex].imageUrl}
-                alt={allCertificates[selectedImageIndex].title}
-                className="certificates-modal__image"
-              />
-            </div>
-
-            <button 
-              className="certificates-modal__nav certificates-modal__nav--next"
-              onClick={navigateToNext}
-              aria-label="Следующий"
-            >
-              <ChevronRight size={32} />
-            </button>
-
-            <div className="certificates-modal__info">
-              <h3>{allCertificates[selectedImageIndex].title}</h3>
-              <span className="certificates-modal__counter">
-                {selectedImageIndex + 1} из {allCertificates.length}
-              </span>
+          {/* Registration Certificate Section */}
+          <div className="certificates-gallery__section">
+            <h2 className="certificates-gallery__section-title">Удостоверение о государственной регистрации</h2>
+            <div className="certificates-gallery__single-cert">
+              {registrationCertificates.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="certificates-gallery__cert certificates-gallery__cert--vertical"
+                  onClick={() => openModal(cert.id)}
+                >
+                  <img src={cert.imageUrl} alt={cert.title} />
+                </div>
+              ))}
             </div>
           </div>
+
+          {/* Test Results Section */}
+          <div className="certificates-gallery__section">
+            <h2 className="certificates-gallery__section-title">Сертификат результатов испытаний гумата калия</h2>
+            <div className="certificates-gallery__grid certificates-gallery__grid--three">
+              {testResultsCertificates.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="certificates-gallery__cert"
+                  onClick={() => openModal(cert.id)}
+                >
+                  <img src={cert.imageUrl} alt={cert.title} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Toxicology Protocols Section */}
+          <div className="certificates-gallery__section">
+            <h2 className="certificates-gallery__section-title">Протокол испытаний токсиология</h2>
+            <div className="certificates-gallery__grid certificates-gallery__grid--five">
+              {toxicologyProtocols.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="certificates-gallery__cert"
+                  onClick={() => openModal(cert.id)}
+                >
+                  <img src={cert.imageUrl} alt={cert.title} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Modal */}
+          {isModalOpen && selectedImageIndex !== null && (
+            <div className="certificates-modal" onClick={closeModal}>
+              <div className="certificates-modal__overlay" />
+
+              <div className="certificates-modal__content" onClick={(e) => e.stopPropagation()}>
+                <button
+                  className="certificates-modal__close"
+                  onClick={closeModal}
+                  aria-label="Закрыть"
+                >
+                  <X size={24} />
+                </button>
+
+                <button
+                  className="certificates-modal__nav certificates-modal__nav--prev"
+                  onClick={navigateToPrevious}
+                  aria-label="Предыдущий"
+                >
+                  <ChevronLeft size={32} />
+                </button>
+
+                <div className="certificates-modal__image-container">
+                  <img
+                    src={allCertificates[selectedImageIndex].imageUrl}
+                    alt={allCertificates[selectedImageIndex].title}
+                    className="certificates-modal__image"
+                  />
+                </div>
+
+                <button
+                  className="certificates-modal__nav certificates-modal__nav--next"
+                  onClick={navigateToNext}
+                  aria-label="Следующий"
+                >
+                  <ChevronRight size={32} />
+                </button>
+
+                <div className="certificates-modal__info">
+                  <h3>{allCertificates[selectedImageIndex].title}</h3>
+                  <span className="certificates-modal__counter">
+                    {selectedImageIndex + 1} из {allCertificates.length}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-    </div>
-    <Footer />
+      </div>
+      <Footer />
     </>
   );
 };

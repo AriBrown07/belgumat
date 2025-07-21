@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './Contact.scss';
-import { Chatbot } from '../../components/Navbar/Chatbot/Chatbot';
+import { Chatbot } from '../../components/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { Navbar } from '../../components/Navbar/Navbar';
 import { Footer } from '../../components/Footer/Footer';
+import botik from "../../../public/Bot.png"
 
 // Инициализация emailjs
 emailjs.init('aRC8Um7Vb3Z8q6xTO');
@@ -334,7 +335,7 @@ const Contact: React.FC = () => {
                     <Chatbot />
                   </div>
                   <img
-                    src="Bot.png"
+                    src={botik}
                     alt="Грунтник"
                     className="bot-avatar"
                   />

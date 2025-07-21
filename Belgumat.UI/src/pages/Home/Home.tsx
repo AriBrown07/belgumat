@@ -1,6 +1,5 @@
 import React from 'react';
 import { Header } from './components/Header';
-import { Navbar } from "../../components/Navbar/Navbar";
 import { Hero } from './components/Hero';
 import { Uniqueness } from './components/Uniqueness';
 import { Universality } from './components/Universality';
