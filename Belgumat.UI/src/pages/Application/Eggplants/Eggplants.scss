@@ -1,181 +1,220 @@
 .fertilizer-recommendations8 {
-    min-height: 100vh;
-    padding: 0;
-    margin: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .recommendations-header {
     width: 100%;
+    max-width: 100vw;
+    background: #f6eefa;
+    padding: 30px 0;
+    text-align: center;
+    margin-bottom: 0;
+    color: #333;
+    box-sizing: border-box;
+
+    .main-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0 0 5px 0;
+      text-shadow: none;
+
+      @media (min-width: 1025px) {
+        font-size: 32px;
+      }
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      text-shadow: none;
+
+      @media (min-width: 1025px) {
+        font-size: 26px;
+      }
+    }
+
+    .regulation-title {
+      font-size: 17px;
+      font-weight: normal;
+      margin: 0;
+      text-shadow: none;
+
+      @media (min-width: 1025px) {
+        font-size: 21px;
+      }
+    }
+  }
+
+  .culture-section {
+    background-image: url(./back8.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 100px 0;
+    width: 100vw;
+    min-height: 70vh;
+    margin-left: calc(-50vw + 50%);
+    box-sizing: border-box;
     overflow-x: hidden;
-    font-family: 'Arial', sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    .recommendations-header {
-        width: 100%;
-        max-width: 100vw;
-        background: #f6eefa;
-        padding: 30px 0;
-        text-align: center;
-        margin-bottom: 0;
-        color: #333;
-        box-sizing: border-box;
+    .culture-title {
+      background: transparent;
+      color: white;
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      width: 100%;
+      max-width: 900px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 
-        .main-title {
-            font-size: 22px;
-            font-weight: bold;
-            margin: 0 0 5px 0;
-            text-shadow: none;
+      .culture-subtitle {
+        display: block;
+        font-size: 20px;
+        font-weight: normal;
+        margin-top: 5px;
+      }
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      width: 100%;
+      max-width: 1200px;
+      box-sizing: border-box;
+      padding: 0 30px;
+      margin: 0 auto;
+
+      @media (max-width: 1024px) {
+        max-width: 95%;
+        gap: 30px;
+      }
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+      }
+
+      .recommendation-card {
+        background: rgba(240, 235, 225, 0.95);
+        backdrop-filter: blur(5px);
+        border-radius: 18px;
+        padding: 40px;
+        box-sizing: border-box;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(139, 69, 19, 0.25);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        min-width: 0;
+        min-height: 380px;
+        font-size: 18px;
+
+        @media (min-width: 1025px) {
+          font-size: 20px;
         }
 
-        .subtitle {
+        @media (max-width: 768px) {
+          padding: 20px;
+          font-size: 15px;
+        }
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+          color: #2d0c62;
+          font-size: 22px;
+          font-weight: bold;
+          margin: 0 0 18px 0;
+          text-align: center;
+          border-bottom: 1px solid #8949c1;
+          padding-bottom: 12px;
+
+          @media (min-width: 1025px) {
+            font-size: 24px;
+          }
+        }
+
+        .card-description {
+          color: #333;
+          font-size: 16px;
+          line-height: 1.5;
+          margin: 0 0 24px 0;
+          text-align: center;
+
+          @media (min-width: 1025px) {
             font-size: 18px;
+          }
+        }
+
+        .card-section {
+          margin-bottom: 20px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .section-title {
+            color: #33194e;
+            font-size: 16px;
             font-weight: bold;
-            margin: 0 0 10px 0;
-            text-shadow: none;
-        }
-
-        .regulation-title {
-            font-size: 15px;
-            font-weight: normal;
-            margin: 0;
-            text-shadow: none;
-        }
-    }
-
-    .culture-section {
-        background-image: url(./back8.png);
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        overflow: hidden;
-        padding: 40px 0;
-        width: 100vw;
-        min-height: 70vh;
-        max-width: 100%;
-        margin-left: calc(-50vw + 50%);
-        box-sizing: border-box;
-        overflow-x: hidden;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        .culture-title {
-            background: transparent;
-            color: white;
+            margin: 0 0 8px 0;
+            text-decoration: underline;
             text-align: center;
-            padding: 15px 20px;
-            font-size: 26px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-            width: 100%;
-            max-width: 900px;
-            box-sizing: border-box;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 
-
-            .culture-subtitle {
-                display: block;
-                font-size: 18px;
-                font-weight: normal;
-                margin-top: 5px;
+            @media (min-width: 1025px) {
+              font-size: 18px;
             }
+          }
+
+          .section-text {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+            text-align: center;
+
+            @media (min-width: 1025px) {
+              font-size: 17px;
+            }
+          }
         }
-
-        .cards-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            width: 100%;
-            max-width: 900px;
-            box-sizing: border-box;
-            padding: 0 15px;
-
-            @media (max-width: 768px) {
-                grid-template-columns: 1fr;
-                gap: 20px;
-                padding: 0 10px;
-            }
-
-            .recommendation-card {
-                background: rgba(240, 235, 225, 0.95);
-                backdrop-filter: blur(5px);
-                border-radius: 12px;
-                padding: 25px;
-                box-sizing: border-box;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-                border: 1px solid rgba(139, 69, 19, 0.2);
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-                min-width: 0;
-
-                @media (max-width: 768px) {
-                    padding: 20px;
-                }
-
-                &:hover {
-                    transform: translateY(-5px);
-                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-                }
-
-                .card-title {
-                    color: #2d0c62;
-                    font-size: 16px;
-                    font-weight: bold;
-                    margin: 0 0 15px 0;
-                    text-align: center;
-                    border-bottom: 1px solid #8949c1;
-                    padding-bottom: 10px;
-                }
-
-                .card-description {
-                    color: #333;
-                    font-size: 13px;
-                    line-height: 1.4;
-                    margin: 0 0 20px 0;
-                    text-align: center;
-                }
-
-                .card-section {
-                    margin-bottom: 18px;
-
-                    &:last-child {
-                        margin-bottom: 0;
-                    }
-
-                    .section-title {
-                        color: #33194e;
-                        font-size: 13px;
-                        font-weight: bold;
-                        margin: 0 0 8px 0;
-                        text-decoration: underline;
-                    }
-
-                    .section-text {
-                        color: #333;
-                        font-size: 12px;
-                        line-height: 1.4;
-                        margin: 0;
-                        text-align: center;
-                    }
-                }
-            }
-        }
+      }
     }
+  }
 }
 
 // Глобальные стили для предотвращения горизонтальной прокрутки
 body {
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 #root {
-    width: 100%;
-    overflow-x: hidden;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 // Глобальное выравнивание по центру для всех элементов
 .fertilizer-recommendations * {
-    text-align: center;
+  text-align: center;
 }
