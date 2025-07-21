@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import './Contact.scss';
 import { Chatbot } from '../../components/Navbar/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
+import ReCAPTCHA from 'react-google-recaptcha';
+import { Navbar } from '../../components/Navbar/Navbar';
+import { Footer } from '../../components/Footer/Footer';
 
 // Инициализация emailjs
 emailjs.init('aRC8Um7Vb3Z8q6xTO');
@@ -12,9 +15,10 @@ const Contact: React.FC = () => {
     phone: '',
     email: '',
     company: '',
-    message: '',
-    captcha: ''
+    message: ''
   });
+
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   const [errors, setErrors] = useState({
     fio: '',
@@ -30,20 +34,17 @@ const Contact: React.FC = () => {
   const [emailTouched, setEmailTouched] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
 
-  // Валидация телефона
   const validatePhone = (phone: string): boolean => {
     const digits = phone.replace(/\D/g, '');
     const phoneRegex = /^(\+375|80)(29|25|44|33|17)\d{7}$/;
     return phoneRegex.test(phone) && digits.length === 12;
   };
 
-  // Валидация email
   const validateEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  // Валидация телефона в реальном времени
   useEffect(() => {
     if (phoneTouched) {
       if (!formData.phone.trim()) {
@@ -59,7 +60,6 @@ const Contact: React.FC = () => {
     }
   }, [formData.phone, phoneTouched]);
 
-  // Валидация email в реальном времени
   useEffect(() => {
     if (emailTouched) {
       if (!formData.email.trim()) {
@@ -75,7 +75,6 @@ const Contact: React.FC = () => {
     }
   }, [formData.email, emailTouched]);
 
-  // Показываем уведомление при изменении submitStatus
   useEffect(() => {
     if (submitStatus) {
       setShowNotification(true);
@@ -86,7 +85,6 @@ const Contact: React.FC = () => {
     }
   }, [submitStatus]);
 
-  // Валидация формы перед отправкой
   const validateForm = (): boolean => {
     let valid = true;
     const newErrors = { ...errors };
@@ -111,8 +109,8 @@ const Contact: React.FC = () => {
       valid = false;
     }
 
-    if (!formData.captcha.trim()) {
-      newErrors.captcha = 'Поле обязательно для заполнения';
+    if (!captchaToken) {
+      newErrors.captcha = 'Подтвердите, что вы не робот';
       valid = false;
     }
 
@@ -120,7 +118,6 @@ const Contact: React.FC = () => {
     return valid;
   };
 
-  // Обработка изменений полей, включая автоформат номера телефона
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     let newValue = value;
@@ -149,14 +146,17 @@ const Contact: React.FC = () => {
     }
   };
 
-  // Потеря фокуса — активируем валидацию
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     const { name } = e.target;
     if (name === 'phone') setPhoneTouched(true);
     if (name === 'email') setEmailTouched(true);
   };
 
-  // Отправка формы
+  const handleCaptchaChange = (token: string | null) => {
+    setCaptchaToken(token);
+    setErrors(prev => ({ ...prev, captcha: '' }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPhoneTouched(true);
@@ -186,9 +186,9 @@ const Contact: React.FC = () => {
         phone: '',
         email: '',
         company: '',
-        message: '',
-        captcha: ''
+        message: ''
       });
+      setCaptchaToken(null);
       setPhoneTouched(false);
       setEmailTouched(false);
     } catch (error) {
@@ -199,169 +199,161 @@ const Contact: React.FC = () => {
     }
   };
 
-  // Закрытие уведомления
   const closeNotification = () => {
     setShowNotification(false);
   };
 
   return (
-    <div className="contact-page">
-      <div className="contact-container">
-        <h1 className="page-title">Свяжитесь с нами</h1>
+    <>
+      <Navbar />
+      <div className="contact-page">
+        <div className="contact-container">
+          <h1 className="page-title">Свяжитесь с нами</h1>
 
-        <div className="contact-grid">
-          <div className="contact-form">
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="fio"
-                  placeholder="ФИО *"
-                  value={formData.fio}
-                  onChange={handleInputChange}
-                  className={errors.fio ? 'error' : ''}
-                />
-                {errors.fio && <span className="error-message">{errors.fio}</span>}
-              </div>
+          <div className="contact-grid">
+            <div className="contact-form">
+              <form onSubmit={handleSubmit}>
+                <div className="form-group">
+                  <input
+                    type="text"
+                    name="fio"
+                    placeholder="ФИО *"
+                    value={formData.fio}
+                    onChange={handleInputChange}
+                    className={errors.fio ? 'error' : ''}
+                  />
+                  {errors.fio && <span className="error-message">{errors.fio}</span>}
+                </div>
 
-              <div className="form-group">
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Телефон * (например: +375291234567)"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  className={errors.phone ? 'error' : ''}
-                />
-                {errors.phone && <span className="error-message">{errors.phone}</span>}
-              </div>
+                <div className="form-group">
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Телефон * (например: +375291234567)"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    onBlur={handleBlur}
+                    className={errors.phone ? 'error' : ''}
+                  />
+                  {errors.phone && <span className="error-message">{errors.phone}</span>}
+                </div>
 
-              <div className="form-group">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email *"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  className={errors.email ? 'error' : ''}
-                />
-                {errors.email && <span className="error-message">{errors.email}</span>}
-              </div>
+                <div className="form-group">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email *"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    onBlur={handleBlur}
+                    className={errors.email ? 'error' : ''}
+                  />
+                  {errors.email && <span className="error-message">{errors.email}</span>}
+                </div>
 
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="company"
-                  placeholder="Название компании"
-                  value={formData.company}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div className="form-group">
-                <textarea
-                  name="message"
-                  placeholder="Ваше сообщение *"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  rows={5}
-                  className={errors.message ? 'error' : ''}
-                />
-                {errors.message && <span className="error-message">{errors.message}</span>}
-              </div>
-
-              <div className="captcha-group">
-                <div className="captcha-image">
-                  <img
-                    src="/path-to-captcha-image.png"
-                    alt="Капча"
+                <div className="form-group">
+                  <input
+                    type="text"
+                    name="company"
+                    placeholder="Название компании"
+                    value={formData.company}
+                    onChange={handleInputChange}
                   />
                 </div>
-                <input
-                  type="text"
-                  name="captcha"
-                  placeholder="Введите код с картинки *"
-                  value={formData.captcha}
-                  onChange={handleInputChange}
-                  className={errors.captcha ? 'error' : ''}
-                />
-                {errors.captcha && <span className="error-message">{errors.captcha}</span>}
-              </div>
 
-              <button
-                type="submit"
-                className="submit-btn"
-                disabled={isSubmitting || !!errors.phone || !!errors.email}
-              >
-                {isSubmitting ? 'Отправка...' : 'Отправить сообщение'}
-              </button>
+                <div className="form-group">
+                  <textarea
+                    name="message"
+                    placeholder="Ваше сообщение *"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows={5}
+                    className={errors.message ? 'error' : ''}
+                  />
+                  {errors.message && <span className="error-message">{errors.message}</span>}
+                </div>
 
-              {/* Всплывающее уведомление */}
-              {showNotification && (
-                <div className="notification-container">
-                  <div className={`notification ${submitStatus}`}>
-                    <button
-                      className="close-btn"
-                      onClick={closeNotification}
-                      aria-label="Закрыть уведомление"
-                    >
-                      &times;
-                    </button>
-                    <div className="notification-content">
-                      {submitStatus === 'success' ? (
-                        <p>Ваше сообщение успешно отправлено!</p>
-                      ) : (
-                        <p>Ошибка при отправке. Пожалуйста, попробуйте позже.</p>
-                      )}
+                <div className="form-group recaptcha-group">
+                  <ReCAPTCHA
+                    sitekey="6LfWkokrAAAAAGyKpB_oPJ4VD-vRa5lU_yGT13Ya"
+                    onChange={handleCaptchaChange}
+                  />
+                  {errors.captcha && <span className="error-message">{errors.captcha}</span>}
+                </div>
+
+                <button
+                  type="submit"
+                  className="submit-btn"
+                  disabled={isSubmitting || !!errors.phone || !!errors.email}
+                >
+                  {isSubmitting ? 'Отправка...' : 'Отправить сообщение'}
+                </button>
+
+                {showNotification && (
+                  <div className="notification-container">
+                    <div className={`notification ${submitStatus}`}>
+                      <button className="close-btn" onClick={closeNotification} aria-label="Закрыть уведомление">
+                        &times;
+                      </button>
+                      <div className="notification-content">
+                        {submitStatus === 'success' ? (
+                          <p>Ваше сообщение успешно отправлено!</p>
+                        ) : (
+                          <p>Ошибка при отправке. Пожалуйста, попробуйте позже.</p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-            </form>
-          </div>
-
-          {/* Блок контактов и чатбот */}
-          <div className="contact-info">
-            <div className="office-card">
-              <h3>  Головной офис</h3>
-              <div className="contact-item">
-                <i className="icon-phone"></i>
-                <span>+375 44 735-54-11</span>
-              </div>
-              <div className="contact-item">
-                <i className="icon-email"></i>
-                <span>ogere@yandex.ru</span>
-              </div>
-              <div className="contact-item">
-                <i className="icon-clock"></i>
-                <div>
-                  <p>ПН-ПТ: 9:00-21:00</p>
-                  <p>СБ-ВС: выходной</p>
-                </div>
-              </div>
+                )}
+              </form>
             </div>
 
-            <div className="chatbot-wrapper">
-              <div className="chatbot-header">
-                <Chatbot />
-                <img
-                  src="Bot.png"
-                  alt="Грунтник"
-                  className="bot-avatar"
-                />
-                <div className="bot-intro">
-                  <h4>Грунтик</h4>
-                  <p>Ваш персональный помощник</p>
+            <div className="contact-info">
+              <div className="office-card">
+                <h3>  Головной офис</h3>
+                <div className="contact-item">
+                  <i className="icon-phone"></i>
+                  <span>+375 44 735-54-11</span>
+                </div>
+                <div className="contact-item">
+                  <i className="icon-email"></i>
+                  <span>arepey@yandex.ru</span>
+                </div>
+                <div className="contact-item">
+                  <i className="icon-clock"></i>
+                  <div>
+                    <p>ПН-ПТ: 9:00-21:00</p>
+                    <p>СБ-ВС: выходной</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="chatbot-wrapper">
+                <div className="chatbot-header">
+                  <div className='chatbot-comp'>
+                    <Chatbot />
+                  </div>
+                  <img
+                    src="Bot.png"
+                    alt="Грунтник"
+                    className="bot-avatar"
+                  />
+                  <div className="bot-intro">
+                    <h4>Грунтик</h4>
+                    <p>Ваш персональный помощник</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 };
+
+
+
 
 export { Contact };
