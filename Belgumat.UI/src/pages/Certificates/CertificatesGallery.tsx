@@ -4,6 +4,7 @@ import './CertificatesGallery.scss';
 import { Navbar } from '../../components/Navbar/Navbar';
 import { Footer } from '../../components/Footer/Footer';
 
+
 import imgGosReg from './assets/сertificate-of-state-registration-1.png'
 import imgCertResult1 from './assets/test-results-humate-potassium-1.png'
 import imgCertResult2 from './assets/test-results-humate-potassium-2.png'
@@ -205,6 +206,8 @@ const CertificatesGallery: React.FC = () => {
             </div>
           </div>
 
+
+
           {/* Modal */}
           {isModalOpen && selectedImageIndex !== null && (
             <div className="certificates-modal" onClick={closeModal}>
@@ -250,10 +253,14 @@ const CertificatesGallery: React.FC = () => {
                   </span>
                 </div>
               </div>
+
             </div>
           )}
+          
         </div>
+        
       </div>
+      
       <Footer />
     </>
   );

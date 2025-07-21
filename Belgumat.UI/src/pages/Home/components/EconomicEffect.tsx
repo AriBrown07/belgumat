@@ -46,19 +46,18 @@ const EconomicEffect: React.FC = () => {
               <div className="economic-effect__section">
                 <h3 className="title">
                   <Calculator />
-                  Расчет эффективности
+                  Расчет окупаемости
                 </h3>
                 <div className="economic-effect__calculation">
                   <div className="value">
-                    30-40 коп.
+                    30-40 %
                   </div>
                   <div className="label">
                     прибыль с каждого рубля вложений
                   </div>
                 </div>
                 <p className="economic-effect__note">
-                  Окупаемость инвестиций в среднем составляет 30-40%
-                  при правильном применении удобрения
+                  При соблюдении агротехнических рекомендаций применение удобрений гарантирует стабильную и положительную окупаемость инвестиций
                 </p>
               </div>
             </div>
