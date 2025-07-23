@@ -50,7 +50,7 @@ const EconomicEffect: React.FC = () => {
                 </h3>
                 <div className="economic-effect__calculation">
                   <div className="value">
-                    30-40 %
+                    30-40%
                   </div>
                   <div className="label">
                     прибыль с каждого рубля вложений

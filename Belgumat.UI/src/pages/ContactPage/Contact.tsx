@@ -205,6 +205,7 @@ const Contact: React.FC = () => {
 
   return (
     <>
+    <title>Контакты - ГУМАТ КАЛИЯ «ФК»</title>
       <div className="contact-page">
         <div className="contact-container">
           <h1 className="page-title">Свяжитесь с нами</h1>

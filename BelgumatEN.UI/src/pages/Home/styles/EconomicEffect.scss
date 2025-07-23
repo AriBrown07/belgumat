@@ -1,0 +1,147 @@
+.economic-effect {
+  padding: 80px 0;
+  background: linear-gradient(to bottom,#ffe0e0, #ccffc2, #daf3c5);
+  border-bottom: 1px solid #c4dac0;
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__content {
+    text-align: center;
+  }
+
+  &__header {
+    margin-bottom: 60px;
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 3rem;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.2);
+
+      svg {
+        width: 40px;
+        height: 40px;
+        color: white;
+      }
+    }
+
+    .title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0;
+      line-height: 1.2;
+    }
+  }
+
+  &__card {
+    background: linear-gradient(to bottom, #f4fff1, #e7fdd4);
+    border-radius: 16px;
+    padding: 60px 40px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+  }
+
+  &__section {
+    text-align: left;
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 20px;
+
+      svg {
+        width: 24px;
+        height: 24px;
+        color: #6b7280;
+      }
+    }
+
+    .description {
+      font-size: 16px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 16px;
+        color: #374151;
+        line-height: 1.5;
+
+        .checkmark {
+          color: #10b981;
+          font-weight: 600;
+          font-size: 18px;
+          margin-top: 1px;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+
+  &__calculation {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+
+    .value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .label {
+      font-size: 16px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+  }
+
+  &__note {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+  }
+}

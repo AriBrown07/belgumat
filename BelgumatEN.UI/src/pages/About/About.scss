@@ -1,0 +1,670 @@
+// Цветовая палитра в стиле сайта АРЕПЕЙ НК
+$primary-green: #7c9a5b;
+$secondary-green: #8bc34a;
+$dark-green: #689f38;
+$light-green: #dcedc8;
+$accent-green: #4caf50;
+$background-light: #f1f8e9;
+$text-dark: #2e3d29;
+$text-medium: #4a5d4a;
+$text-light: #6a7d6a;
+$white: #ffffff;
+$shadow: rgba(0, 0, 0, 0.1);
+$shadow-hover: rgba(0, 0, 0, 0.15);
+
+.about-page {
+  min-height: 100vh;
+  background: $background-light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+// Hero Section
+.about-hero {
+  background: linear-gradient(135deg, $primary-green 0%, $dark-green 100%);
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?auto=compress&cs=tinysrgb&w=1600');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+  }
+
+  &__content {
+    color: $white;
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 2rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: $light-green;
+
+    @media (max-width: 768px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    opacity: 0.95;
+
+    @media (max-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  &__image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+    img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+
+      @media (max-width: 768px) {
+        height: 300px;
+      }
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Mission Section
+.about-mission {
+  padding: 5rem 0;
+  background: $white;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @media (max-width: 768px) {
+      padding: 0 1rem;
+    }
+  }
+
+  &__content {
+    text-align: center;
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 1.5rem;
+
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+
+    > p {
+      font-size: 1.125rem;
+      color: $text-medium;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+  }
+}
+
+.mission-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mission-card {
+  background: linear-gradient(135deg, $background-light 0%, $light-green 100%);
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px $shadow-hover;
+    border-color: $primary-green;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, $primary-green 0%, $secondary-green 100%);
+    color: $white;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 25px rgba($primary-green, 0.3);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: $text-medium;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+}
+
+// Production Section
+.about-production {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, $background-light 0%, $light-green 100%);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @media (max-width: 768px) {
+      padding: 0 1rem;
+    }
+  }
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: $text-dark;
+  text-align: center;
+  margin-bottom: 1rem;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: $text-medium;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.production-card {
+  background: $white;
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px $shadow;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, $primary-green 0%, $secondary-green 100%);
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px $shadow-hover;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, $primary-green 0%, $secondary-green 100%);
+    color: $white;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 20px rgba($primary-green, 0.3);
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    color: $text-medium;
+    line-height: 1.6;
+    font-size: 0.9375rem;
+  }
+}
+
+// Advantages Section
+.about-advantages {
+  padding: 5rem 0;
+  background: $white;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @media (max-width: 768px) {
+      padding: 0 1rem;
+    }
+  }
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.advantage-card {
+  background: linear-gradient(135deg, $background-light 0%, $light-green 100%);
+  padding: 2rem 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba($primary-green, 0.15);
+    border-color: $primary-green;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, $primary-green 0%, $secondary-green 100%);
+    color: $white;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba($primary-green, 0.3);
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1rem;
+  }
+
+  &__description {
+    color: $text-medium;
+    line-height: 1.6;
+    font-size: 0.9375rem;
+  }
+}
+
+// Certificate Section
+.about-certificate {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, $background-light 0%, $light-green 100%);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @media (max-width: 768px) {
+      padding: 0 1rem;
+    }
+  }
+}
+
+.certificate-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.certificate-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px $shadow;
+
+  img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+
+    @media (max-width: 768px) {
+      height: 300px;
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.certificate-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba($primary-green, 0.95);
+  color: $white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 25px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 15px rgba($primary-green, 0.3);
+}
+
+.certificate-info {
+  h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: $text-medium;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+}
+
+.certificate-features {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $text-medium;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+
+    svg {
+      color: $primary-green;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Reviews Section
+.about-reviews {
+  padding: 5rem 0;
+  background: $white;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @media (max-width: 768px) {
+      padding: 0 1rem;
+    }
+  }
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-card {
+  background: $white;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, $primary-green 0%, $secondary-green 100%);
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px $shadow-hover;
+    border-color: $primary-green;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px $shadow;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 0.25rem;
+  }
+
+  &__position {
+    font-size: 0.875rem;
+    color: $text-medium;
+    margin-bottom: 0.25rem;
+  }
+
+  &__company {
+    font-size: 0.8125rem;
+    color: $text-light;
+  }
+
+  &__rating {
+    display: flex;
+    gap: 0.25rem;
+    color: #ffc107;
+  }
+
+  &__content {
+    position: relative;
+  }
+
+  &__quote {
+    position: absolute;
+    top: -0.5rem;
+    left: -0.5rem;
+    color: $primary-green;
+    opacity: 0.3;
+  }
+
+  &__text {
+    color: $text-medium;
+    line-height: 1.7;
+    font-size: 0.9375rem;
+    font-style: italic;
+    padding-left: 1.5rem;
+  }
+}
+
+// CTA Section
+
+
+// Адаптивность
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 3rem 0;
+  }
+
+  .about-mission,
+  .about-production,
+  .about-advantages,
+  .about-certificate,
+  .about-reviews,
+  .about-cta {
+    padding: 3rem 0;
+  }
+
+  .certificate-content {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mission-cards,
+  .production-grid,
+  .advantages-grid,
+  .reviews-grid {
+    gap: 1.5rem;
+  }
+
+  .mission-card,
+  .production-card,
+  .advantage-card,
+  .review-card {
+    padding: 1.5rem;
+  }
+}
+
+// Анимации
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mission-card,
+.production-card,
+.advantage-card,
+.review-card {
+  animation: fadeInUp 0.6s ease forwards;
+  
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}

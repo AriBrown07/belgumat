@@ -7,7 +7,7 @@ const Fruittrees: React.FC = () => {
 
   return (
     <>
-      
+      <title>Рекомендации по применению - ГУМАТ КАЛИЯ «ФК»</title>
       <div className="fertilizer-recommendations10">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

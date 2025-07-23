@@ -6,7 +6,7 @@ import "./Vegetables.scss"
 const Vegetables: React.FC = () => {
   return (
     <>
-     
+     <title>Рекомендации по применению - ГУМАТ КАЛИЯ «ФК»</title>
       <div className="fertilizer-recommendations6">
         <div className="recommendations-header">
           <h1 className="main-title">Рекомендации по применению</h1>

@@ -28,8 +28,16 @@
 
         .form-group {
           margin-bottom: 20px;
-          width: 100%;
+          max-width: 100%;
           box-sizing: border-box;
+
+          @media (max-width: 378px) {
+              width: 88% ;
+          }
+
+          @media (max-width: 350px) {
+              width: 80% ;
+          }
 
           input,
           textarea {
@@ -108,8 +116,12 @@
           padding: 30px;
           border-radius: 20px;
           margin-bottom: 30px;
-
+          max-width: 20rem;
           backdrop-filter: blur(10px);
+
+          @media (max-width: 400px) {
+              max-width: 17rem;
+          }
 
           h3 {
             margin-left: 0.5rem;
@@ -328,7 +340,7 @@
 }
 
 // 👶 Адаптив для экранов 320px и ниже
-@media (max-width: 440px) {
+@media (max-width: 416px) {
 
 
 
@@ -351,7 +363,9 @@
         }
 
         .form-group {
-          width: 100%;
+          width: 92% ;
+
+          
 
           input,
           textarea {

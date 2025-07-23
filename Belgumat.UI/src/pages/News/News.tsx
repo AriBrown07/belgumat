@@ -99,7 +99,9 @@ const NewsPage: React.FC = () => {
   }, [selectedNews]);
 
   return (
+    
     <div className="news-page">
+      <title>Новости - ГУМАТ КАЛИЯ «ФК»</title>
       <div className="news-page__header">
         <div className="news-page__container">
           <h1 className="news-page__title">

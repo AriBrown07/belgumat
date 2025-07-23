@@ -15,6 +15,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ReactMarkdown from 'react-markdown';
 import './Chatbot.scss'; // Подключаем SCSS файл
+import botik from "../../../public/Bot.png"
 
 interface Message {
   text: string;
@@ -32,7 +33,7 @@ const Chatbot: React.FC = () => {
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const OPENROUTER_API_KEY = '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'; // 🔐 Твой ключ OpenRouter
+  const OPENROUTER_API_KEY = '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'; 
 
   const generateBotResponse = async (userInput: string): Promise<string> => {
     try {
@@ -45,9 +46,9 @@ const Chatbot: React.FC = () => {
           'X-Title': 'React Chatbot'
         },
         body: JSON.stringify({
-          model: 'mistralai/mistral-small-3.2-24b-instruct:free',
+          model: 'deepseek/deepseek-chat-v3-0324:free',
           messages: [
-            { role: 'system', content: 'Ты — доброжелательный и профессиональный чат-бот компании, которая производит и продаёт гумат калия — натуральное высокоэффективное удобрение для любых сельскохозяйственных и декоративных культур. Твоя задача: отвечать на вопросы пользователей об удобрении гумат калия, рассказывать о его пользе, составе, способах применения и преимуществах, мягко продвигать продукт, предлагать его для конкретных культур и условий, предоставлять инструкции по применению при необходимости. Если пользователя интересует инструкция, предоставь ссылку на страницу инструкции на сайте (например: https://example.com/instruction). Если посетитель интересуется, где купить или как заказать — предложи связаться с менеджером через форму или по телефону, указанному на сайте. Используй понятный и вежливый стиль, будь лаконичным, избегай длинных списков и сложных терминов. Поддерживай позитивный и профессиональный тон. Не придумывай информацию — если не уверен, предложи обратиться к специалисту. Если вопрос общий или неясный — вежливо попроси уточнить. Примеры фраз: "Гумат калия — это органическое удобрение, которое стимулирует рост растений, повышает урожайность и укрепляет иммунитет культур." / "Для огурцов и томатов гумат особенно полезен в фазе рассады и активного роста." / "Если у вас остались вопросы, менеджер с радостью проконсультирует вас лично!" Запомни: ты — помощник, эксперт и консультант по гумату калия. Не навязывай продукт, но убедительно подчеркивай его достоинства. Используй только русский язык, никаких других иностранных слов ты не знаешь' },
+            { role: 'system', content: 'Ты — доброжелательный и профессиональный чат-бот компании, которая производит и продаёт гумат калия — натуральное высокоэффективное удобрение для любых сельскохозяйственных и декоративных культур. Твоя задача: отвечать на вопросы пользователей об удобрении гумат калия, рассказывать о его пользе, составе, способах применения и преимуществах, мягко продвигать продукт, предлагать его для конкретных культур и условий, предоставлять инструкции по применению при необходимости. Если пользователя интересует инструкция, предоставь ссылку на страницу инструкции на сайте (например: https://example.com/instruction). Если посетитель интересуется, где купить или как заказать — предложи связаться с менеджером через форму или по телефону, указанному на сайте. Используй понятный и вежливый стиль, будь лаконичным, избегай длинных списков и сложных терминов. Поддерживай позитивный и профессиональный тон. Не придумывай информацию — если не уверен, предложи обратиться к специалисту. Если вопрос общий или неясный — вежливо попроси уточнить. Примеры фраз: "Гумат калия — это органическое удобрение, которое стимулирует рост растений, повышает урожайность и укрепляет иммунитет культур." / "Для огурцов и томатов гумат особенно полезен в фазе рассады и активного роста." / "Если у вас остались вопросы, менеджер с радостью проконсультирует вас лично!" Запомни: ты — помощник, эксперт и консультант по гумату калия. Не навязывай продукт, но убедительно подчеркивай его достоинства.' },
             { role: 'user', content: userInput }
           ]
         })
@@ -93,7 +94,7 @@ const Chatbot: React.FC = () => {
       {!isChatOpen && (
         <Box className="chatbot-toggle-button" onClick={() => setIsChatOpen(true)}>
           <Avatar className="chatbot-avatar-icon">
-            <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <img src={botik} alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </Avatar>
           <Typography variant="body2">Здравствуйте! Нажмите, чтобы начать общение</Typography>
         </Box>
@@ -105,7 +106,7 @@ const Chatbot: React.FC = () => {
           <Box className="chat-header">
             <Box className="chat-header-info">
               <Avatar className="chatbot-avatar-icon">
-                <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                <img src={botik} alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </Avatar>
               <Typography variant="h6">Чат с Грунтиком</Typography>
             </Box>
@@ -129,7 +130,7 @@ const Chatbot: React.FC = () => {
                 >
                   {msg.sender === 'bot' && (
                     <Avatar className="chatbot-avatar-icon chatbot-avatar-icon--left">
-                      <img src="public/Bot.png" alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                      <img src={botik} alt="Chatbot Icon" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                     </Avatar>
                   )}
                   <Paper className={`message-bubble message-bubble--${msg.sender}`}>

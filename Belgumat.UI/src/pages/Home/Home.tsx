@@ -12,7 +12,7 @@ const Home: React.FC = () => {
     return (
 
         <>
-            
+            <title>Главная - ГУМАТ КАЛИЯ «ФК»</title>
             <Hero />
             <Uniqueness />
             <Universality />

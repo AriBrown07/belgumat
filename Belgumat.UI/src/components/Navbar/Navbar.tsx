@@ -34,7 +34,18 @@ const Navbar: React.FC = () => {
   const handleLanguageChange = (lang: string) => {
     setCurrentLanguage(lang);
     setIsLanguageDropdownOpen(false);
-    console.log(`Язык изменен на: ${lang}`);
+
+    const { hostname, pathname, search, hash } = window.location;
+    let newHostname = hostname;
+
+    if (lang === "EN") {
+      // Если субдомен не начинается с "en.", добавляем его
+      if (!hostname.startsWith("en.")) {
+        newHostname = "en." + hostname;
+      }
+      const newUrl = `${window.location.protocol}//${newHostname}${pathname}${search}${hash}`;
+      window.location.href = newUrl;
+    }
   };
 
   useEffect(() => {
@@ -87,7 +98,7 @@ const Navbar: React.FC = () => {
     { name: "Малина, смородина, жимолость, крыжовник", path: "/berries" },
     { name: "Контакты", path: "/contacts" },
     { name: "Сертификаты", path: "/certificates" },
-    { name: "Документация", path: "/certificates" }, 
+    { name: "Документация", path: "/certificates" },
     { name: "Новости", path: "/news" },
     { name: "О нас", path: "/about" }
   ];
@@ -125,7 +136,7 @@ const Navbar: React.FC = () => {
       <div className="header__top">
         <div className="container">
           <div className="header__logo">
-            <img src={logo} alt='Арепей НК' className='header__logo-icon' />
+            <Link to="/"><img src={logo} alt='Арепей НК' className='header__logo-icon' /></Link>
           </div>
 
           <div className="header__actions header__actions--desktop">

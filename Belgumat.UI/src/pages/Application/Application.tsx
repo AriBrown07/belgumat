@@ -22,7 +22,7 @@ const Application: React.FC = () => {
     return (
 
         <>
-        
+        <title>Рекомендации по применению - ГУМАТ КАЛИЯ «ФК»</title>
            
             <Grain />
             <Potatoes />

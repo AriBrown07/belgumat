@@ -144,7 +144,7 @@ const CertificatesGallery: React.FC = () => {
 
   return (
     <>
-
+<title>Сертификаты - ГУМАТ КАЛИЯ «ФК»</title>
       <div className='certificates-body'>
         <div className="certificates-gallery">
           {/* Header Text Section */}

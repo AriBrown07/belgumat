@@ -1,0 +1,149 @@
+// Variables
+$container-max-width: 1200px;
+$green-primary: #10b981;
+$green-dark: #059669;
+$yellow-primary: #fbbf24;
+$gray-dark: #1f2937;
+$gray-text: #374151;
+$white: #ffffff;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 2rem;
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+// Mixins
+@mixin container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Main styles
+.advantages-section {
+  background: #f8fafc;
+}
+
+.advantages-header {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  padding: 1.5rem 0;
+  border-top: 3px solid #f59e0b;
+  border-bottom: 3px solid #f59e0b;
+
+  &-content {
+    @include container;
+    @include flex-center;
+    gap: 0.75rem;
+  }
+
+  &-icon {
+    width: 2rem;
+    height: 2rem;
+    color: $gray-dark;
+  }
+
+  &-title {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: $gray-dark;
+    margin: 0;
+  }
+}
+
+.advantages-container {
+  padding: 0;
+  background-image: url('../../../assets/Home/background4.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  
+}
+
+.advantages-background {
+  position: relative;
+  height: 700px;
+  width: 100%;
+  
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  @media (max-width: 1250px) {
+    height: auto;
+    min-height: 600px;
+    padding: 2rem 0;
+  }
+}
+
+.advantage-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: $border-radius-xl;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 400px;
+  min-width: 500px;
+  box-shadow: $shadow-lg;
+  z-index: 2;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  @media (max-width: 1250px) {
+    position: relative !important;
+    margin: 1rem;
+    max-width: none;
+    min-width: auto;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+}
+
+.advantage-icon {
+  background: $green-primary;
+  border-radius: 50%;
+  padding: 0.75rem;
+  @include flex-center;
+  flex-shrink: 0;
+  box-shadow: $shadow-md;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: $white;
+  }
+}
+
+.advantage-text {
+  font-size: 0.95rem;
+  color: $gray-dark;
+  line-height: 1.5;
+  font-weight: 500;
+  text-align: left;
+}

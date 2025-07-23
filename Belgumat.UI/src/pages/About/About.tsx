@@ -102,6 +102,7 @@ const AboutUsPage: React.FC = () => {
 
   return (
     <div className="about-page">
+      <title>О нас - ГУМАТ КАЛИЯ «ФК»</title>
       {/* Hero Section */}
       <section className="about-hero">
         <div className="about-hero__container">
