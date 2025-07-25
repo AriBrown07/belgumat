@@ -170,9 +170,15 @@ const Navbar: React.FC = () => {
               <button className="icon-btn phone">
                 <Phone />
               </button>
-              <button className="icon-btn instagram">
-                <Instagram />
-              </button>
+              <Link
+                to="https://www.instagram.com/belgumat.by"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn instagram">
+                  <Instagram />
+                </button>
+              </Link>
               <button className="icon-btn tiktok">
                 <Music />
               </button>
@@ -196,9 +202,15 @@ const Navbar: React.FC = () => {
               <button className="icon-btn phone">
                 <Phone />
               </button>
-              <button className="icon-btn instagram">
-                <Instagram />
-              </button>
+              <Link
+                to="https://www.instagram.com/belgumat.by"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn instagram">
+                  <Instagram />
+                </button>
+              </Link>
               <button className="icon-btn tiktok">
                 <Music />
               </button>

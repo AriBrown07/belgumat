@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Contact.scss';
 import { Chatbot } from '../../components/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
@@ -6,7 +6,8 @@ import ReCAPTCHA from 'react-google-recaptcha';
 
 import botik from "../../../public/Bot.png";
 
-emailjs.init('aRC8Um7Vb3Z8q6xTO');
+// Инициализация emailjs
+emailjs.init('eX3mcDRAsPMi_qrsL');
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -18,7 +19,6 @@ const Contact: React.FC = () => {
   });
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-
   const [errors, setErrors] = useState({
     fio: '',
     phone: '',
@@ -26,12 +26,28 @@ const Contact: React.FC = () => {
     captcha: '',
     message: ''
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | 'success' | 'error'>(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    // Прокручиваем страницу вверх при загрузке
+    window.scrollTo(0, 0);
+    
+    // Предотвращаем автоматическую прокрутку при фокусе на полях ввода
+    const form = formRef.current;
+    if (form) {
+      const handleFocus = (e: FocusEvent) => {
+        e.preventDefault();
+      };
+      
+      form.addEventListener('focusin', handleFocus);
+      return () => form.removeEventListener('focusin', handleFocus);
+    }
+  }, []);
 
   const validatePhone = (phone: string): boolean => {
     const digits = phone.replace(/\D/g, '');
@@ -47,11 +63,11 @@ const Contact: React.FC = () => {
   useEffect(() => {
     if (phoneTouched) {
       if (!formData.phone.trim()) {
-        setErrors(prev => ({ ...prev, phone: 'This field is required' }));
+        setErrors(prev => ({ ...prev, phone: 'Поле обязательно для заполнения' }));
       } else if (!validatePhone(formData.phone)) {
         setErrors(prev => ({
           ...prev,
-          phone: 'Enter a valid phone number (e.g. +375291234567)'
+          phone: 'Введите корректный номер (например: +375291234567)'
         }));
       } else {
         setErrors(prev => ({ ...prev, phone: '' }));
@@ -62,11 +78,11 @@ const Contact: React.FC = () => {
   useEffect(() => {
     if (emailTouched) {
       if (!formData.email.trim()) {
-        setErrors(prev => ({ ...prev, email: 'This field is required' }));
+        setErrors(prev => ({ ...prev, email: 'Поле обязательно для заполнения' }));
       } else if (!validateEmail(formData.email)) {
         setErrors(prev => ({
           ...prev,
-          email: 'Enter a valid email (e.g. example@mail.com)'
+          email: 'Введите корректный email (например: example@mail.com)'
         }));
       } else {
         setErrors(prev => ({ ...prev, email: '' }));
@@ -89,27 +105,27 @@ const Contact: React.FC = () => {
     const newErrors = { ...errors };
 
     if (!formData.fio.trim()) {
-      newErrors.fio = 'This field is required';
+      newErrors.fio = 'Поле обязательно для заполнения';
       valid = false;
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = 'This field is required';
+      newErrors.message = 'Поле обязательно для заполнения';
       valid = false;
     }
 
     if (!formData.phone.trim() || !validatePhone(formData.phone)) {
-      newErrors.phone = 'Enter a valid phone number';
+      newErrors.phone = 'Введите корректный номер';
       valid = false;
     }
 
     if (!formData.email.trim() || !validateEmail(formData.email)) {
-      newErrors.email = 'Enter a valid email';
+      newErrors.email = 'Введите корректный email';
       valid = false;
     }
 
     if (!captchaToken) {
-      newErrors.captcha = 'Please confirm you are not a robot';
+      newErrors.captcha = 'Подтвердите, что вы не робот';
       valid = false;
     }
 
@@ -168,8 +184,8 @@ const Contact: React.FC = () => {
 
     try {
       await emailjs.send(
-        'service_0p6i8dw',
-        'template_cf6kl9v',
+        'service_vakm8xa',
+        'template_ameiier',
         {
           from_name: formData.fio,
           from_email: formData.email,
@@ -191,7 +207,7 @@ const Contact: React.FC = () => {
       setPhoneTouched(false);
       setEmailTouched(false);
     } catch (error) {
-      console.error('Form submission error:', error);
+      console.error('Ошибка при отправке формы:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -316,7 +332,7 @@ const Contact: React.FC = () => {
                 </div>
                 <div className="contact-item">
                   <i className="icon-email"></i>
-                  <span>arepey@yandex.ru</span>
+                  <span>arepei25@gmail.com</span>
                 </div>
                 <div className="contact-item">
                   <i className="icon-clock"></i>

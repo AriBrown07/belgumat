@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
         <div className="footer__content">
           <div className="footer__brand">
             <div className="footer__logo">
-              <img src={logoImage} alt="АРБЕЛЕЙ НК" className="footer__logo-image" />
+              <img src={logoImage} alt="АРЕПЕЙ НК" className="footer__logo-image" />
             </div>
             <p className="footer__description">
               Производство и поставка высококачественных органических удобрений для сельского хозяйства
@@ -42,18 +42,18 @@ const Footer: React.FC = () => {
                   }}
                 >
                   <span className="footer__icon">✉️</span>
-                  arepej@yandex.ru
+                  arepei25@gmail.com
                 </a>
               </li>
               <li className="footer__item">
                 <a
-                  href="https://maps.google.com?q=Брест, Республика Беларусь"
+                  href="https://yandex.by/maps/-/CHTOMVp3"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer__link"
                 >
                   <span className="footer__icon">📍</span>
-                  Брест, Республика Беларусь
+                  Гродненская обл., Ошмянский р-н, Колчунский с/с, 19/1, вблизи аг. Кольчуны
                 </a>
               </li>
             </ul>
@@ -108,10 +108,7 @@ const Footer: React.FC = () => {
                 <Link
                   to="/contacts"
                   className="footer__link"
-                  onClick={() => window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                  })}
+                  
                 >
                   Техническая поддержка
                 </Link>
@@ -120,10 +117,7 @@ const Footer: React.FC = () => {
                 <Link
                   to="/contacts"
                   className="footer__link"
-                  onClick={() => window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                  })}
+                  
                 >
                   Консультации
                 </Link>
@@ -144,10 +138,7 @@ const Footer: React.FC = () => {
             <Link
               to="/contacts"
               className="footer__link"
-              onClick={() => window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-              })}
+              
             >
               <button className="footer__cta-button">
                 ✉️ Написать нам
