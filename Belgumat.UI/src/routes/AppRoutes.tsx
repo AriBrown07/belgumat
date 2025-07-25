@@ -32,12 +32,14 @@ export const AppRoutes: React.FC = () => {
      
       <Route path="/" element={<Home />} />
       <Route path="/certificates" element={<CertificatesGallery />} />
+      <Route path="/сертификаты" element={<CertificatesGallery />} />
       <Route path='/contacts' element={<Contact />} />
       <Route path="/news" element={<NewsPage />} />
       <Route path="/about" element={<AboutUsPage />} />   
 
 
       <Route path='/application' element={<Application />} />
+      <Route path='/рекомендации-по-применению' element={<Application />} />
       <Route path="/cereals" element={<Grain />} />
       <Route path="/potatoes" element={<Potatoes />} />
       <Route path="/legumes" element={<Legumes />} />

@@ -1,13 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Contact.scss';
 import { Chatbot } from '../../components/Chatbot/Chatbot';
 import emailjs from '@emailjs/browser';
 import ReCAPTCHA from 'react-google-recaptcha';
 
-import botik from "../../../public/Bot.png"
+import botik from "../../../public/Bot.png";
 
 // Инициализация emailjs
-emailjs.init('aRC8Um7Vb3Z8q6xTO');
+emailjs.init('eX3mcDRAsPMi_qrsL');
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -19,7 +19,6 @@ const Contact: React.FC = () => {
   });
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-
   const [errors, setErrors] = useState({
     fio: '',
     phone: '',
@@ -27,12 +26,28 @@ const Contact: React.FC = () => {
     captcha: '',
     message: ''
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | 'success' | 'error'>(null);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    // Прокручиваем страницу вверх при загрузке
+    window.scrollTo(0, 0);
+    
+    // Предотвращаем автоматическую прокрутку при фокусе на полях ввода
+    const form = formRef.current;
+    if (form) {
+      const handleFocus = (e: FocusEvent) => {
+        e.preventDefault();
+      };
+      
+      form.addEventListener('focusin', handleFocus);
+      return () => form.removeEventListener('focusin', handleFocus);
+    }
+  }, []);
 
   const validatePhone = (phone: string): boolean => {
     const digits = phone.replace(/\D/g, '');
@@ -169,8 +184,8 @@ const Contact: React.FC = () => {
 
     try {
       await emailjs.send(
-        'service_0p6i8dw',
-        'template_cf6kl9v',
+        'service_vakm8xa',
+        'template_ameiier',
         {
           from_name: formData.fio,
           from_email: formData.email,
@@ -205,14 +220,14 @@ const Contact: React.FC = () => {
 
   return (
     <>
-    <title>Контакты - ГУМАТ КАЛИЯ «ФК»</title>
+      <title>Контакты - ГУМАТ КАЛИЯ «ФК»</title>
       <div className="contact-page">
         <div className="contact-container">
           <h1 className="page-title">Свяжитесь с нами</h1>
 
           <div className="contact-grid">
             <div className="contact-form">
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} ref={formRef}>
                 <div className="form-group">
                   <input
                     type="text"
@@ -310,14 +325,14 @@ const Contact: React.FC = () => {
 
             <div className="contact-info">
               <div className="office-card">
-                <h3>  Головной офис</h3>
+                <h3>Головной офис</h3>
                 <div className="contact-item">
                   <i className="icon-phone"></i>
                   <span>+375 44 735-54-11</span>
                 </div>
                 <div className="contact-item">
                   <i className="icon-email"></i>
-                  <span>arepey@yandex.ru</span>
+                  <span>arepei25@gmail.com</span>
                 </div>
                 <div className="contact-item">
                   <i className="icon-clock"></i>
@@ -348,12 +363,8 @@ const Contact: React.FC = () => {
           </div>
         </div>
       </div>
-       
     </>
   );
 };
-
-
-
 
 export { Contact };

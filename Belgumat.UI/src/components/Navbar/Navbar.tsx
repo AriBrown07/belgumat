@@ -185,8 +185,8 @@ const Navbar: React.FC = () => {
                 {isLanguageDropdownOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
               </button>
               <div className={`lang-dropdown__menu ${isLanguageDropdownOpen ? 'is-open' : ''}`}>
-                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("RU")}>Русский</button>
                 <button className="lang-dropdown__item" onClick={() => handleLanguageChange("EN")}>English</button>
+                <button className="lang-dropdown__item" onClick={() => handleLanguageChange("RU")}>Русский</button>
               </div>
             </div>
           </div>

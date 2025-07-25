@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import './CertificatesGallery.scss';
 
-import imgGosReg from './assets/сertificate-of-state-registration-1.png';
-import imgCertResult1 from './assets/test-results-humate-potassium-1.png';
-import imgCertResult2 from './assets/test-results-humate-potassium-2.png';
-import imgCertResult3 from './assets/test-results-humate-potassium-3.png';
-import imgToxicProtocol1 from './assets/protocol-tests-toxicology-1.png';
-import imgToxicProtocol2 from './assets/protocol-tests-toxicology-2.png';
-import imgToxicProtocol3 from './assets/protocol-tests-toxicology-3.png';
-import imgToxicProtocol4 from './assets/protocol-tests-toxicology-4.png';
-import imgToxicProtocol5 from './assets/protocol-tests-toxicology-5.png';
+import imgGosReg from './assets/сertificate-of-state-registration-1.jpg';
+import imgCertResult1 from './assets/test-results-humate-potassium-1.jpg';
+import imgCertResult2 from './assets/test-results-humate-potassium-2.jpg';
+import imgCertResult3 from './assets/test-results-humate-potassium-3.jpg';
+import imgToxicProtocol1 from './assets/protocol-tests-toxicology-1.jpg';
+import imgToxicProtocol2 from './assets/protocol-tests-toxicology-2.jpg';
+import imgToxicProtocol3 from './assets/protocol-tests-toxicology-3.jpg';
+import imgToxicProtocol4 from './assets/protocol-tests-toxicology-4.jpg';
+import imgToxicProtocol5 from './assets/protocol-tests-toxicology-5.jpg';
 
 interface Certificate {
   id: number;

@@ -13,11 +13,11 @@ const SocialToggle: React.FC = () => {
   const toggleSocials = () => setIsOpen(prev => !prev);
 
   const socials = [
-    { name: 'Instagram', icon: In, url: 'https://instagram.com' },
+    { name: 'Instagram', icon: In, url: 'https://instagram.com/belgumat.by' },
     { name: 'Viber', icon: Vb, url: 'viber://chat' },
     { name: 'Telegram', icon: Tg, url: 'https://t.me/yourname' },
     { name: 'Gmail', icon: Gmail, url: 'https://mail.google.com' },
-    { name: 'Phone', icon: phoneIcon, url: 'tel:+123456789' },
+    { name: 'Phone', icon: phoneIcon, url: 'tel:+375447355411' },
   ];
 
   return (
