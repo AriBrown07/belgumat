@@ -39,18 +39,18 @@ const Footer: React.FC = () => {
                   }}
                 >
                   <span className="footer__icon">✉️</span>
-                  arepej@yandex.ru
+                  arepei25@gmail.com
                 </a>
               </li>
               <li className="footer__item">
                 <a
-                  href="https://maps.google.com?q=Brest, Belarus"
+                  href="https://yandex.by/maps/-/CHTOMVp3"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer__link"
                 >
                   <span className="footer__icon">📍</span>
-                  Brest, Republic of Belarus
+                  Grodno region, Oshmyansky district, Kolchunskoye r-s, 19/1, near the village, Kolchuna
                 </a>
               </li>
             </ul>
