@@ -23,7 +23,7 @@ import { Grape } from "../pages/Application/Grape/Grape"
 import { Melons } from "../pages/Application/Melons/Melons"
 import { Strawberries } from "../pages/Application/Strawberries/Strawberries"
 import { Berries } from "../pages/Application/Berries/Berries"
-
+import Error404 from '../pages/Error/Error';
 
 
 export const AppRoutes: React.FC = () => {
@@ -36,7 +36,7 @@ export const AppRoutes: React.FC = () => {
       <Route path='/contacts' element={<Contact />} />
       <Route path="/news" element={<NewsPage />} />
       <Route path="/about" element={<AboutUsPage />} />   
-
+      <Route path="*" element={<Error404 />} />   
 
       <Route path='/application' element={<Application />} />
       <Route path='/рекомендации-по-применению' element={<Application />} />

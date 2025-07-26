@@ -1,7 +1,6 @@
 import React from 'react';
 import { 
   Award, 
-  CheckCircle, 
   Leaf, 
   Shield, 
   TrendingUp, 
@@ -199,37 +198,7 @@ const AboutUsPage: React.FC = () => {
       </section>
 
       {/* Certificate Section */}
-      <section className="about-certificate">
-        <div className="about-certificate__container">
-          <h2 className="section-title">Наши сертификаты</h2>
-          <div className="certificate-content">
-            <div className="certificate-image">
-              <img 
-                src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=400" 
-                alt="Сертификат качества" 
-              />
-              <div className="certificate-badge">
-                <Award size={24} />
-                <span>Сертифицировано</span>
-              </div>
-            </div>
-            <div className="certificate-info">
-              <h3>Сертификат соответствия</h3>
-              <p>
-                Наша продукция имеет все необходимые сертификаты качества и безопасности. 
-                Гумат калия "ФК" соответствует всем требованиям ГОСТ и международным стандартам 
-                органического земледелия.
-              </p>
-              <ul className="certificate-features">
-                <li><CheckCircle size={16} /> Сертификат соответствия ГОСТ</li>
-                <li><CheckCircle size={16} /> Разрешение на применение в органическом земледелии</li>
-                <li><CheckCircle size={16} /> Экологическая безопасность подтверждена</li>
-                <li><CheckCircle size={16} /> Регулярные проверки качества</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* Reviews Section */}
       <section className="about-reviews">

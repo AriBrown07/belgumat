@@ -1,7 +1,6 @@
 import React from 'react';
 import { 
   Award, 
-  CheckCircle, 
   Leaf, 
   Shield, 
   TrendingUp, 
@@ -199,37 +198,7 @@ const AboutUsPage: React.FC = () => {
       </section>
 
       {/* Certificate Section */}
-      <section className="about-certificate">
-        <div className="about-certificate__container">
-          <h2 className="section-title">Our Certificates</h2>
-          <div className="certificate-content">
-            <div className="certificate-image">
-              <img 
-                src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=400" 
-                alt="Quality Certificate" 
-              />
-              <div className="certificate-badge">
-                <Award size={24} />
-                <span>Certified</span>
-              </div>
-            </div>
-            <div className="certificate-info">
-              <h3>Certificate of Conformity</h3>
-              <p>
-                Our products have all necessary quality and safety certificates. 
-                Potassium humate "FK" complies with all GOST requirements and international 
-                standards for organic farming.
-              </p>
-              <ul className="certificate-features">
-                <li><CheckCircle size={16} /> GOST Certificate of Conformity</li>
-                <li><CheckCircle size={16} /> Approved for use in organic farming</li>
-                <li><CheckCircle size={16} /> Confirmed environmental safety</li>
-                <li><CheckCircle size={16} /> Regular quality inspections</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* Reviews Section */}
       <section className="about-reviews">

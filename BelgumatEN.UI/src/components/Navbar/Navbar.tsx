@@ -167,9 +167,15 @@ const Navbar: React.FC = () => {
             </div>
 
             <div className="social-icons">
-              <button className="icon-btn phone">
-                <Phone />
-              </button>
+              <Link
+                to="tel:+375447355411"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn phone">
+                  <Phone />
+                </button>
+              </Link>
               <Link
                 to="https://www.instagram.com/belgumat.by"
                 target="_blank"
@@ -179,9 +185,15 @@ const Navbar: React.FC = () => {
                   <Instagram />
                 </button>
               </Link>
-              <button className="icon-btn tiktok">
-                <Music />
-              </button>
+              <Link
+                to="https://www.tiktok.com/@belgumat.by"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn tiktok">
+                  <Music />
+                </button>
+              </Link>
             </div>
 
             <div className="lang-dropdown" ref={languageDropdownRef}>
@@ -199,9 +211,15 @@ const Navbar: React.FC = () => {
 
           <div className="header__actions header__actions--mobile">
             <div className="social-icons">
-              <button className="icon-btn phone">
-                <Phone />
-              </button>
+              <Link
+                to="tel:+375447355411"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn phone">
+                  <Phone />
+                </button>
+              </Link>
               <Link
                 to="https://www.instagram.com/belgumat.by"
                 target="_blank"
@@ -211,9 +229,15 @@ const Navbar: React.FC = () => {
                   <Instagram />
                 </button>
               </Link>
-              <button className="icon-btn tiktok">
-                <Music />
-              </button>
+              <Link
+                to="https://www.tiktok.com/@belgumat.by"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="icon-btn tiktok">
+                  <Music />
+                </button>
+              </Link>
             </div>
 
             <div className="lang-dropdown" ref={languageDropdownRef}>
